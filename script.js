@@ -3,7 +3,8 @@
 const products = {
   ramen: {
     name: 'Рамен',
-    text: 'Тонкая упругая лапша для насыщенного бульона. Классическое сочетание — ломтики мяса, маринованное яйцо, нори и зелёный лук.',
+    image: 'ramen-straight',
+    text: 'Тонкая прямая пшеничная лапша для насыщенного бульона. Классическое сочетание — ломтики мяса, маринованное яйцо, нори и зелёный лук.',
     serve: 'Для шою-рамена, мисо-рамена и острых супов.'
   },
   udon: {
@@ -54,7 +55,7 @@ function showDetails(title, tag, body) {
 function showCatalog() {
   const rows = Object.entries(products).map(([id, item]) =>
     '<button class="catalog-row" type="button" data-product="' + id + '">' +
-    '<img width="96" height="70" src="assets/art/' + id + '.webp" alt="">' +
+    '<img width="96" height="70" src="assets/art/' + (item.image || id) + '.webp" alt="">' +
     '<span><b>' + item.name + '</b>' + item.serve + '</span></button>'
   ).join('');
   showDetails('Японская лапша', 'Каталог продукции',
@@ -65,7 +66,7 @@ function showProduct(id) {
   const item = products[id];
   if (!item) return;
   showDetails(item.name, 'Каталог продукции',
-    '<img class="bowl" src="assets/art/' + id + '.webp" alt="' + item.name + '">' +
+    '<img class="bowl" src="assets/art/' + (item.image || id) + '.webp" alt="' + item.name + '">' +
     '<p>' + item.text + '</p><p>' + item.serve + '</p>' +
     '<button type="button" class="action" data-action="request" data-selection="' + id + '">Запросить условия поставки</button>' +
     '<button type="button" class="back" data-action="catalog">Весь каталог</button>');

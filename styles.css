@@ -197,3 +197,5 @@ html:has(dialog[open]) {overflow:hidden}
 }
 
 .production-photo{object-position:center 62%}
+
+.bowl[src$="/ramen-straight.webp"],.catalog-row img[src$="/ramen-straight.webp"]{aspect-ratio:1.55;object-fit:cover;height:auto}
