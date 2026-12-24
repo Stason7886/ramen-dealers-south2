@@ -74,7 +74,7 @@ function showProduct(id) {
 function showProduction() {
   const features = document.querySelector('.benefits').cloneNode(true);
   showDetails('Японские технологии и контроль качества', 'Производство',
-    '<img class="panorama" src="assets/art/pro-factory.webp" alt="Линия по производству лапши">' +
+    '<img class="panorama" src="assets/art/pro-factory-real.webp" alt="Линия по производству лапши">' +
     '<p>Тесто раскатывают в пласты и нарезают на ровные нити. От толщины и ширины нарезки зависит, как лапша впитает бульон или соус.</p>' +
     features.outerHTML +
     '<button type="button" class="action" data-action="catalog">Посмотреть каталог</button>');
@@ -82,7 +82,7 @@ function showProduction() {
 
 function showCompany() {
   showDetails('Ramen Dealers south', 'О компании',
-    '<img class="panorama" src="assets/art/pro-factory.webp" alt="Иллюстрация производства лапши">' +
+    '<img class="panorama" src="assets/art/pro-factory-real.webp" alt="Лапша на производственном оборудовании">' +
     '<p>Мы производим японскую лапшу для ресторанов, кафе, магазинов и домашней кухни. В нашем каталоге четыре вида лапши — от тонкой собы до плотного удона.</p>' +
     '<p>Для сотрудничества укажите в заявке ваш город, нужный вид лапши и объём поставки.</p>' +
     '<button type="button" class="action" data-action="partner">Стать партнёром</button>');

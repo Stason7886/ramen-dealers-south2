@@ -195,3 +195,5 @@ html:has(dialog[open]) {overflow:hidden}
   .hero::after{background:linear-gradient(90deg,#080808 0%,#080808e0 32%,#08080880 53%,#08080810 78%,transparent 100%)}
   .hero-copy{text-shadow:0 1px 5px #080808,0 0 7px #080808}
 }
+
+.production-photo{object-position:center 62%}
