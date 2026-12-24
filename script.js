@@ -17,7 +17,7 @@ const products = {
     serve: 'Для холодных закусок, салатов и горячих супов.'
   },
   egg: {
-    name: 'Яичная лапша',
+    name: 'WOK-лапша',
     text: 'Золотистая лапша с мягким вкусом. Подходит для домашнего куриного бульона и быстрой обжарки с овощами.',
     serve: 'Для супов, вока с курицей и блюд с морепродуктами.'
   }
@@ -74,7 +74,7 @@ function showProduct(id) {
 function showProduction() {
   const features = document.querySelector('.benefits').cloneNode(true);
   showDetails('Японские технологии и контроль качества', 'Производство',
-    '<img class="panorama" src="assets/art/factory.webp" alt="Линия по производству лапши">' +
+    '<img class="panorama" src="assets/art/pro-factory.webp" alt="Линия по производству лапши">' +
     '<p>Тесто раскатывают в пласты и нарезают на ровные нити. От толщины и ширины нарезки зависит, как лапша впитает бульон или соус.</p>' +
     features.outerHTML +
     '<button type="button" class="action" data-action="catalog">Посмотреть каталог</button>');
@@ -82,7 +82,7 @@ function showProduction() {
 
 function showCompany() {
   showDetails('Ramen Dealers south', 'О компании',
-    '<img class="panorama" src="assets/art/castle.webp" alt="Японский замок">' +
+    '<img class="panorama" src="assets/art/pro-factory.webp" alt="Иллюстрация производства лапши">' +
     '<p>Мы производим японскую лапшу для ресторанов, кафе, магазинов и домашней кухни. В нашем каталоге четыре вида лапши — от тонкой собы до плотного удона.</p>' +
     '<p>Для сотрудничества укажите в заявке ваш город, нужный вид лапши и объём поставки.</p>' +
     '<button type="button" class="action" data-action="partner">Стать партнёром</button>');
@@ -119,9 +119,7 @@ document.addEventListener('click', event => {
 });
 
 menu.addEventListener('close', () => menuToggle.setAttribute('aria-expanded', 'false'));
-window.matchMedia('(min-width: 700px)').addEventListener('change', event => {
-  if (event.matches && menu.open) menu.close();
-});
+
 
 // The request stays in the browser. No address or server endpoint has been set.
 form.elements.contact.addEventListener('input', event => event.target.setCustomValidity(''));
@@ -179,53 +177,3 @@ byId('save').addEventListener('click', () => {
 });
 
 // Background motion is optional. Text and controls are visible even without JS.
-(() => {
-  const hero = document.querySelector('.hero');
-  const flowers = hero.querySelector('.sakura');
-  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const positions = [[2,12,14,-2],[7,8,11,-8],[13,11,13,-6],[38,8,15,-9],[49,10,12,-3],[68,7,14,-1],[73,12,16,-11],[92,8,12,-7],[97,10,15,-4]];
-  for (const [left,size,duration,delay] of positions) {
-    const petal = document.createElement('i');
-    petal.style.cssText = 'left:'+left+'%;--size:'+size+';--fall:'+duration+'s;--offset:'+delay+'s';
-    flowers.append(petal);
-  }
-  let frame = 0;
-  function parallax() {
-    frame = 0;
-    const bounds = hero.getBoundingClientRect();
-    if (bounds.bottom < 0 || motion.matches) return;
-    const distance = Math.max(0,-bounds.top);
-    hero.style.setProperty('--depth', (distance * .087).toFixed(2)+'px');
-  }
-  function scroll() {
-    if (!frame && !motion.matches) frame=requestAnimationFrame(parallax);
-  }
-  function syncMotion() {
-    if (motion.matches) {
-      window.removeEventListener('scroll',scroll);
-      hero.style.removeProperty('--depth');
-      document.querySelectorAll('.arriving').forEach(el=>el.classList.remove('arriving'));
-    } else {
-      window.addEventListener('scroll', scroll, {passive:true});
-      scroll();
-    }
-  }
-  syncMotion();
-  motion.addEventListener('change',syncMotion);
-  if (!('IntersectionObserver' in window)) return;
-  const observer = new IntersectionObserver(entries => {
-    for (const {target,isIntersecting} of entries) {
-      if (target === hero) {
-        hero.classList.toggle('offscreen', !isIntersecting);
-      } else if (isIntersecting) {
-        observer.unobserve(target);
-        if (!motion.matches && !target.matches(':focus-within')) {
-          target.classList.add('arriving');
-          target.addEventListener('animationend', () => target.classList.remove('arriving'), {once:true});
-        }
-      }
-    }
-  },{threshold:0.04});
-  observer.observe(hero);
-  document.querySelectorAll('.strip, .footer').forEach(el => observer.observe(el));
-})();
