@@ -159,3 +159,39 @@ html:has(dialog[open]) {overflow:hidden}
 @media(max-width:699px){.hero-photo{aspect-ratio:1.9;object-fit:cover;object-position:right center}.hero h1{font-size:clamp(22px,6.7vw,44px)}}
 .partner-photo{transform:scaleX(-1)}
 @media(min-width:700px){.partner-photo{object-position:right 70%}}
+
+/* Mobile hero: one continuous composition with a smaller background photo. */
+@media(max-width:699px){
+  .hero{position:relative;isolation:isolate;overflow:hidden;background:#080808;display:block;min-height:0;padding:0}
+  .hero-photo{
+    position:absolute;z-index:-2;inset:auto;right:-2%;top:clamp(76px,19vw,121px);
+    width:84%;max-width:460px;height:auto;aspect-ratio:auto;object-fit:contain;object-position:right center;
+    opacity:.96;
+    -webkit-mask-image:linear-gradient(90deg,transparent,black 31%);
+    mask-image:linear-gradient(90deg,transparent,black 31%);
+  }
+  .hero::after{
+    z-index:-1;background:
+      linear-gradient(90deg,#080808 0%,#080808d9 30%,#08080869 53%,transparent 75%),
+      linear-gradient(180deg,#080808 0%,transparent 27%,transparent 66%,#080808 97%);
+  }
+  .hero-content{position:relative;z-index:1;padding-top:clamp(26px,6.5vw,43px);padding-bottom:24px}
+  .hero-kicker{font-size:clamp(9px,2.5vw,12px);letter-spacing:.2em;margin-bottom:12px}
+  .hero h1{font-size:clamp(22px,6.7vw,44px);text-shadow:0 2px 8px #080808}
+  .hero h1 strong{font-size:1.5em}
+  .hero .brush-line{width:40%;max-width:220px;margin:10px 0 15px}
+  .hero-copy{width:64%;font-size:clamp(12px,3.35vw,16px);line-height:1.5;text-shadow:0 1px 5px #080808;margin-bottom:22px}
+  .hero-actions{flex-wrap:nowrap}
+}
+@media(max-width:699px){
+  .hero-photo{
+    width:77%;right:0;top:clamp(92px,23vw,134px);
+    -webkit-mask-image:linear-gradient(90deg,transparent,black 35%),linear-gradient(0deg,transparent,black 23%,black 77%,transparent);
+    -webkit-mask-composite:source-in;
+    mask-image:linear-gradient(90deg,transparent,black 35%),linear-gradient(0deg,transparent,black 23%,black 77%,transparent);
+    mask-composite:intersect;
+  }
+  .hero-copy{width:72%}
+  .hero::after{background:linear-gradient(90deg,#080808 0%,#080808e0 32%,#08080880 53%,#08080810 78%,transparent 100%)}
+  .hero-copy{text-shadow:0 1px 5px #080808,0 0 7px #080808}
+}
