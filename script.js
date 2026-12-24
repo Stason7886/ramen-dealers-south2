@@ -38,7 +38,9 @@ document.querySelectorAll('.noodle[data-product]').forEach(card => {
   if (!item) return;
   const hint = document.createElement('span');
   hint.className = 'price-hint';
-  hint.textContent = 'Узнать цену';
+  hint.textContent = '₽';
+  hint.title = 'Узнать цену';
+  hint.setAttribute('aria-hidden', 'true');
   card.querySelector('.product-photo').append(hint);
   const popup = document.createElement('span');
   popup.className = 'price-popup';
@@ -51,7 +53,8 @@ document.querySelectorAll('.noodle[data-product]').forEach(card => {
 function closePrice() {
   if (!priceCard) return;
   priceCard.classList.remove('price-open');
-  priceCard.querySelector('.price-hint').textContent = 'Узнать цену';
+  priceCard.querySelector('.price-hint').textContent = '₽';
+  priceCard.querySelector('.price-hint').title = 'Узнать цену';
   const item = products[priceCard.dataset.product];
   priceCard.setAttribute('aria-label', item.name + ' — узнать цену и подробности');
   priceCard = null;
@@ -62,7 +65,8 @@ function revealPrice(card) {
   priceCard = card;
   const item = products[card.dataset.product];
   card.classList.add('price-open');
-  card.querySelector('.price-hint').textContent = 'Подробнее';
+  card.querySelector('.price-hint').textContent = 'i';
+  card.querySelector('.price-hint').title = 'Подробнее';
   card.setAttribute('aria-label', item.name + ', ' + priceLabel(item) + ' за 1 кг. Подробнее');
   const headerBottom = document.querySelector('.header').getBoundingClientRect().bottom;
   const cardTop = card.getBoundingClientRect().top;

@@ -252,3 +252,29 @@ html:has(dialog[open]) {overflow:hidden}
   .reveal-wait{opacity:1;transform:none}
   .btn:hover,.action:hover{transform:none}
 }
+
+/* Round tap affordance. The pulse starts when a product enters view. */
+.catalog-price-help{font-size:13px;color:#c9c9c9;margin-top:9px;line-height:1.45}
+.price-help-touch{display:none}
+.price-hint{width:44px;height:44px;min-height:0;top:12px;right:12px;padding:0;display:grid;place-items:center;background:var(--red);border:1px solid #ff756f;border-radius:50%;box-shadow:0 3px 12px #0008;font-size:24px;font-weight:700;line-height:1;isolation:isolate}
+.price-hint::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid #ff5558;opacity:0;pointer-events:none}
+.noodle.price-open .price-hint{background:#111;border-color:#f5f3ed;font-size:23px;font-family:Arial,sans-serif}
+@media(prefers-reduced-motion:no-preference){
+  @keyframes tapRipple{0%{opacity:0;transform:scale(1)}12%{opacity:.85;transform:scale(1)}65%,100%{opacity:0;transform:scale(1.43)}}
+  .noodle:not(.reveal-wait):not(.price-open):not(:focus-visible) .price-hint::after{animation:tapRipple 2.15s ease-out 4}
+  .noodle:nth-child(2) .price-hint::after{animation-delay:.18s}
+  .noodle:nth-child(3) .price-hint::after{animation-delay:.36s}
+  .noodle:nth-child(4) .price-hint::after{animation-delay:.54s}
+}
+@media(hover:hover) and (pointer:fine){
+  .noodle:hover .price-hint::after{animation:none;opacity:0}
+}
+@media(hover:none),(pointer:coarse){
+  .price-help-touch{display:inline}.price-help-desktop{display:none}
+}
+@media(max-width:699px){
+  .catalog-price-help{font-size:12px;margin-top:7px}
+  .price-help-touch{display:inline}.price-help-desktop{display:none}
+  .price-hint{width:40px;height:40px;top:10px;right:10px;font-size:23px}
+  .noodle.price-open .price-hint{font-size:21px}
+}
