@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#030303">
+  <meta name="description" content="Ramen Dealers south — производство японской лапши для ресторанов, кафе и магазинов. Рамен, удон, соба и яичная лапша.">
+  <title>Ramen Dealers south — японская лапша</title>
+  <link rel="icon" href="assets/logo.webp" type="image/webp">
+  <link rel="preload" href="assets/fonts/body.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/fonts/serif.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/fonts/south-brush.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 20 20">
+      <path d="M2 10h15m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.55" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="close" viewBox="0 0 24 24">
+      <path d="M4 4l16 16M4 20 20 4" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+  <a class="skip" href="#catalog">К каталогу</a>
+  <div class="site" id="home">
+    <header class="header">
+      <a class="brand" href="#home" aria-label="Ramen Dealers south — на главную">
+        <img src="assets/logo.webp" width="1326" height="2048" alt="Ramen Dealers">
+      </a>
+      <nav class="nav nav--top" aria-label="Основное меню">
+        <a href="#catalog">Продукция</a>
+        <a href="#production">О производстве</a>
+        <a href="#company">О компании</a>
+        <a href="#partners">Сотрудничество</a>
+        <button type="button" data-action="contact">Контакты</button>
+      </nav>
+      <button type="button" class="btn header__cta" data-action="request"><span>Оставить заявку</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      <button type="button" class="menu-toggle" aria-label="Открыть меню" aria-controls="menu" aria-expanded="false" data-action="menu">
+        <span></span><span></span><span></span>
+      </button>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="brand-title">
+        <div class="sakura" aria-hidden="true"></div>
+        <h1 id="brand-title" aria-label="Ramen Dealers south"><span>Ramen</span> <span>Dealers</span> <span>south</span></h1>
+        <picture class="hero__dish">
+          <img fetchpriority="high" src="assets/art/ramen-hero.webp" width="2048" height="1147" alt="Горячий рамен с яйцом и зеленью в чёрной миске">
+        </picture>
+        <svg class="steam" aria-hidden="true" viewBox="0 0 360 200" preserveAspectRatio="none">
+          <path d="M97 207 C141 136 32 118 89 71 S67 28 60 -8 C116 30 122 56 99 78 C46 125 159 143 97 207Z"/>
+          <path d="M109 212 C194 129 61 119 127 54 Q171 13 103 -22 C157 32 91 39 92 98 C94 144 162 144 109 212Z"/>
+          <path d="M239 211 C270 152 197 127 232 73 C274 9 203 10 220 -19 C199 35 250 19 214 89 C190 145 273 173 239 211Z"/>
+          <path d="M273 207 C226 156 316 143 259 77 Q224 47 275 -18 C254 43 247 32 277 83 C323 141 245 152 273 207Z"/>
+        </svg>
+        <div class="hero__copy">
+          <p>Традиционные рецепты.<br>Современные технологии.</p>
+          <a class="btn btn--brush" href="#production"><span>Узнать больше</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </section>
+
+      <section id="production" class="production strip" aria-labelledby="production-title">
+        <picture class="production__photo">
+          <img src="assets/art/factory.webp" width="2172" height="724" alt="Производственная линия раскатывает тесто и нарезает лапшу">
+        </picture>
+        <div class="production__copy">
+          <p class="eyebrow">Производство</p>
+          <h2 id="production-title">Японские технологии<br>и контроль качества</h2>
+          <p class="summary">Современное оборудование и традиционные рецептуры — идеальное сочетание для создания настоящей японской лапши.</p>
+          <button type="button" class="btn btn--small" data-action="production" aria-label="Узнать больше о производстве"><span>Узнать больше</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+        <ul class="benefits" aria-label="Наши преимущества">
+          <li><img src="assets/art/diamond.svg" width="42" height="42" alt=""><span>Высокое<br>качество</span></li>
+          <li><img src="assets/art/leaf.svg" width="42" height="42" alt=""><span>Натуральный<br>состав</span></li>
+          <li><img src="assets/art/gear.svg" width="42" height="42" alt=""><span>Собственное<br>производство</span></li>
+        </ul>
+      </section>
+
+      <section id="catalog" class="catalog strip" aria-labelledby="catalog-title">
+        <div class="catalog__copy">
+          <h2 class="eyebrow" id="catalog-title">Каталог продукции</h2>
+          <p class="headline">Разнообразие<br>японской лапши</p>
+          <p class="summary">Рамен, удон, соба и другие виды лапши<br>для ресторанов, кафе и домашней кухни.</p>
+          <button type="button" class="btn" data-action="catalog"><span>Весь каталог</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+        <div class="noodles" role="group" aria-label="Виды лапши">
+          <button type="button" class="noodle" data-product="ramen">
+            <img src="assets/art/ramen.webp" width="768" height="512" alt=""><span>Рамен</span>
+          </button>
+          <button type="button" class="noodle" data-product="udon">
+            <img src="assets/art/udon.webp" width="768" height="512" alt=""><span>Удон</span>
+          </button>
+          <button type="button" class="noodle" data-product="soba">
+            <img src="assets/art/soba.webp" width="768" height="512" alt=""><span>Соба</span>
+          </button>
+          <button type="button" class="noodle" data-product="egg">
+            <img src="assets/art/egg.webp" width="768" height="512" alt=""><span>Яичная<br>лапша</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="company strip" id="company" aria-labelledby="company-title">
+        <img class="company__photo" src="assets/art/castle.webp" alt="Японский замок среди цветущей сакуры" width="2172" height="724">
+        <div class="company__copy">
+          <p class="eyebrow">О компании</p>
+          <h2 id="company-title">Традиции Японии.<br>Качество сегодня.</h2>
+          <p class="summary">RAMEN DEALERS — это производство японской лапши, основанное на вековых традициях и современных технологиях.</p>
+          <button type="button" class="btn btn--small" data-action="company"><span>Узнать о нас</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+      </section>
+
+      <section class="partners strip" id="partners" aria-labelledby="partners-title">
+        <div class="partners__copy">
+          <p class="eyebrow">Сотрудничество</p>
+          <h2 id="partners-title">Выгодные условия<br>для вашего бизнеса</h2>
+          <p class="summary">Поставки для ресторанов, кафе, магазинов<br>и дистрибьюторов по всей России.</p>
+        </div>
+        <button type="button" class="btn" data-action="partner"><span>Стать партнёром</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </section>
+    </main>
+
+    <footer class="footer" id="contacts">
+      <a class="footer__brand" href="#home" aria-label="Ramen Dealers south — наверх">
+        <img src="assets/logo.webp" width="1326" height="2048" alt="">
+        <span>Ramen<br>Dealers
+          <b class="footer__south">south</b>
+        </span>
+      </a>
+      <nav class="nav nav--bottom" aria-label="Меню в подвале">
+        <a href="#catalog">Продукция</a>
+        <a href="#production">Производство</a>
+        <a href="#company">О компании</a>
+        <a href="#partners">Сотрудничество</a>
+        <button type="button" data-action="contact">Контакты</button>
+      </nav>
+      <div class="socials" aria-hidden="true">
+        <svg viewBox="0 0 26 22"><path d="M24 1c1.2-.45 1.65.44 1.34 1.98l-4.08 17.1c-.28 1.3-1.06 1.57-2.17.77l-6.24-4.59-3.09 3.03c-.35.33-.64.61-1.31.61l.47-6.38L20.6 3.95c.47-.42-.09-.62-.69-.24L6.15 12.5.86 10.87c-1.16-.36-1.11-1.18.23-1.67Z"/></svg>
+        <svg viewBox="0 0 28 20"><path d="M1 2h4c.72 0 1.12.43 1.47 1.24C8.42 8.47 10.3 10.5 11 10.5c.58 0 .7-.58.7-1.42V5.4c-.1-2.09-1.17-2.26-1.17-2.87 0-.3.3-.53.82-.53h4.43c.62 0 .86.32.86 1.05v6c0 .64.26.85.46.85.52 0 1.06-.33 2.02-1.4 1.97-2.2 3.36-5.64 3.36-5.64.25-.53.54-.86 1.28-.86h3.26c.93 0 1.12.52.93 1.14-.39 1.95-4.5 7.13-4.5 7.13-.38.55-.53.83 0 1.47.39.43 4.1 3.67 4.55 5.28.24.79-.16 1.21-.86 1.21h-3.8c-.88 0-1.32-.5-2.17-1.33-.89-.87-3.08-3.53-4.04-3.53-.5 0-.66.34-.66 1.19v2.52c0 .7-.2 1.15-2.11 1.15-3.15 0-6.67-1.9-9.33-5.45C1.49 7.96.42 4.19.24 3.03.13 2.38.37 2 1 2Z"/></svg>
+        <svg viewBox="0 0 26 20"><path fill-rule="evenodd" d="M25 4Q24.45 1.8 22 1.55a98 98 0 0 0-18 0Q1.55 1.8 1 4a38.3 38.3 0 0 0 0 12q.55 2.2 3 2.45a98 98 0 0 0 18 0q2.45-.25 3-2.45a38.3 38.3 0 0 0 0-12ZM10.4 5.9l7 4.1-7 4.1Z"/></svg>
+      </div>
+      <small>© 2026 Ramen Dealers. Все права защищены</small>
+    </footer>
+  </div>
+
+  <dialog class="dialog drawer" id="menu" aria-label="Меню">
+    <button class="close" type="button" aria-label="Закрыть меню" data-dismiss><svg><use href="#close"/></svg></button>
+    <img src="assets/logo.webp" alt="Ramen Dealers" width="74" height="115">
+    <nav class="drawer__links" aria-label="Мобильное меню">
+      <a href="#catalog">Продукция</a>
+      <a href="#production">О производстве</a>
+      <a href="#company">О компании</a>
+      <a href="#partners">Сотрудничество</a>
+      <button type="button" data-action="contact">Контакты</button>
+    </nav>
+    <button type="button" class="action" data-action="request">Оставить заявку</button>
+  </dialog>
+
+  <dialog class="dialog" id="details" aria-labelledby="detail-title">
+    <button class="close" type="button" aria-label="Закрыть" data-dismiss><svg><use href="#close"/></svg></button>
+    <div class="detail" id="detail"></div>
+  </dialog>
+
+  <dialog class="dialog" id="inquiry" aria-labelledby="inquiry-title">
+    <button class="close" type="button" aria-label="Закрыть" data-dismiss><svg><use href="#close"/></svg></button>
+    <p class="tag">Ramen Dealers south</p>
+    <h2 id="inquiry-title">Оставить заявку</h2>
+    <form id="request-form">
+      <label>Ваше имя<input type="text" name="person" required autocomplete="name" maxlength="80" placeholder="Как к вам обращаться?" pattern=".*\S.*"></label>
+      <label>Телефон или электронная почта<input type="text" name="contact" required autocomplete="off" maxlength="120" placeholder="+7 … или mail@example.ru"></label>
+      <label>Вид лапши
+        <select name="product">
+          <option value="all">Весь ассортимент</option>
+          <option value="ramen">Рамен</option><option value="udon">Удон</option>
+          <option value="soba">Соба</option><option value="egg">Яичная лапша</option>
+        </select>
+      </label>
+      <label>Комментарий<textarea name="message" maxlength="1500" rows="3" placeholder="Город, объём поставки или вопрос"></textarea></label>
+      <p class="note">Форма подготовит текст для копирования. Данные останутся на вашем устройстве.</p>
+      <button type="submit" class="action">Подготовить заявку</button>
+    </form>
+    <div id="draft" hidden>
+      <label>Текст заявки<textarea id="draft-text" rows="8" readonly></textarea></label>
+      <p class="note" role="status" id="copy-status"></p>
+      <div class="actions">
+        <button type="button" class="action" id="copy">Скопировать</button>
+        <button type="button" class="action action--ghost" id="save">Скачать .txt</button>
+      </div>
+      <button class="back" type="button" id="edit">Изменить заявку</button>
+    </div>
+  </dialog>
+</body>
+</html>
