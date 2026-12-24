@@ -203,3 +203,52 @@ html:has(dialog[open]) {overflow:hidden}
 /* Bring the ramen product photo to the same close-up scale as adjacent cards. */
 .noodle[data-product="ramen"] .product-photo img{transform:scale(2.35);transform-origin:50% 53%}
 .noodle[data-product="ramen"]:hover .product-photo img{transform:scale(2.49)}
+
+/* Product price previews: small call-to-action, floating tooltip above the photo. */
+.noodle{position:relative;isolation:isolate}
+.noodle .product-photo{transition:border-color .24s,box-shadow .24s}
+.price-hint{position:absolute;top:9px;right:9px;z-index:2;display:inline-flex;align-items:center;min-height:30px;padding:5px 10px;background:#080808e8;color:#fff;border:1px solid #ffffff65;border-radius:7px;font-size:12px;font-weight:700;line-height:1.2;transition:background .2s,border-color .2s;white-space:nowrap}
+.price-popup{position:absolute;z-index:5;top:-9px;left:50%;display:flex;align-items:baseline;gap:4px;width:max-content;max-width:100%;padding:11px 14px;background:#151313;border:1px solid var(--red);border-radius:11px;color:#fff;box-shadow:0 7px 24px #0009;opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,-85%);transition:opacity .19s,transform .19s,visibility .19s;white-space:nowrap;line-height:1}
+.price-popup::after{content:"";position:absolute;left:50%;bottom:-5px;width:9px;height:9px;transform:translateX(-50%) rotate(45deg);background:#151313;border-right:1px solid var(--red);border-bottom:1px solid var(--red)}
+.price-popup strong,.detail-price strong{font-size:clamp(19px,2.15vw,27px);font-weight:700;color:#fff}
+.price-popup span,.detail-price span{font-size:13px;color:#ddd;font-weight:400}
+.noodle.price-open,.noodle:focus-visible{z-index:5}
+.noodle.price-open .price-popup,.noodle:focus-visible .price-popup{opacity:1;visibility:visible;transform:translate(-50%,-100%)}
+.noodle.price-open .price-hint,.noodle:focus-visible .price-hint{background:var(--red);border-color:var(--red)}
+.noodle.price-open .product-photo,.noodle:focus-visible .product-photo{border-color:var(--red);box-shadow:0 0 0 2px #e909152a}
+@media(hover:hover) and (pointer:fine){
+  .noodle:hover{z-index:5}
+  .noodle:hover .price-popup{opacity:1;visibility:visible;transform:translate(-50%,-100%)}
+  .noodle:hover .price-hint{background:var(--red);border-color:var(--red)}
+  .noodle:hover .product-photo{border-color:#e90915;box-shadow:0 6px 22px #e909151e}
+  .btn,.action{transition:background .24s,border-color .24s,box-shadow .24s,transform .24s}
+  .btn:hover,.action:hover{transform:translateY(-2px)}
+  .primary:hover,.dialog .action:not(.action--ghost):hover{box-shadow:0 7px 24px #e9091540;background:#c70712}
+  .nav a,.nav button,.text-button{transition:color .2s}
+}
+.detail-price{display:flex;align-items:baseline;justify-content:center;gap:6px;width:max-content;max-width:100%;margin:-8px auto 20px;padding:9px 16px;border:1px solid var(--red);border-radius:9px;background:#201012}
+.catalog-price{display:block;color:#ff666b;font-size:14px;margin:3px 0 5px;font-weight:700}
+.catalog-price span{font-size:12px;color:#dddddd;font-weight:400}
+@media(max-width:699px){
+  .price-hint{top:6px;right:6px;min-height:28px;padding:4px 7px;font-size:11px}
+  .price-popup{padding:10px 13px}
+  .price-popup strong{font-size:22px}
+}
+/* Motion only for visitors who have not opted out. No recurring distracting pulses. */
+@media(prefers-reduced-motion:no-preference){
+  @keyframes softReveal{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  @keyframes accentDraw{from{opacity:.25;transform:scaleX(.25) rotate(-.6deg)}to{opacity:1;transform:scaleX(1) rotate(-.6deg)}}
+  .hero-kicker,.hero h1,.hero-copy,.hero-actions{animation:softReveal .65s cubic-bezier(.22,.61,.36,1) backwards}
+  .hero h1{animation-delay:.08s}.hero-copy{animation-delay:.16s}.hero-actions{animation-delay:.24s}
+  .hero .brush-line{transform-origin:left center;animation:accentDraw .8s .1s cubic-bezier(.22,.61,.36,1) backwards}
+  .reveal-wait{opacity:0;transform:translateY(16px)}
+  .reveal-wait:focus-within,.reveal-wait:focus{opacity:1;transform:none}
+  .reveal-in{animation:softReveal .58s cubic-bezier(.22,.61,.36,1) backwards}
+  .noodle.reveal-in:nth-child(2){animation-delay:65ms}
+  .noodle.reveal-in:nth-child(3){animation-delay:130ms}
+  .noodle.reveal-in:nth-child(4){animation-delay:195ms}
+}
+@media(prefers-reduced-motion:reduce){
+  .reveal-wait{opacity:1;transform:none}
+  .btn:hover,.action:hover{transform:none}
+}

@@ -3,26 +3,74 @@
 const products = {
   ramen: {
     name: 'Рамен',
+    price: 350,
     image: 'ramen-straight',
     text: 'Тонкая прямая пшеничная лапша для насыщенного бульона. Классическое сочетание — ломтики мяса, маринованное яйцо, нори и зелёный лук.',
     serve: 'Для шою-рамена, мисо-рамена и острых супов.'
   },
   udon: {
     name: 'Удон',
+    price: 350,
     text: 'Толстая пшеничная лапша с мягкой текстурой. Хорошо сочетается с густыми соусами, хрустящими овощами и грибами.',
     serve: 'Для вока, лёгкого бульона с даси или карри.'
   },
   soba: {
     name: 'Соба',
+    price: 350,
     text: 'Тонкая лапша с характерным вкусом гречки. В холодной подаче её можно дополнить соусом цую, кунжутом и зелёным луком.',
     serve: 'Для холодных закусок, салатов и горячих супов.'
   },
   egg: {
     name: 'WOK-лапша',
+    price: 350,
     text: 'Золотистая лапша с мягким вкусом. Подходит для домашнего куриного бульона и быстрой обжарки с овощами.',
     serve: 'Для супов, вока с курицей и блюд с морепродуктами.'
   }
 };
+
+const priceLabel = item => item.price.toLocaleString('ru-RU') + ' ₽';
+const priceHTML = item => '<strong>' + priceLabel(item) + '</strong><span> / 1 кг</span>';
+const touchInput = window.matchMedia('(hover: none), (pointer: coarse)');
+let priceCard = null;
+
+document.querySelectorAll('.noodle[data-product]').forEach(card => {
+  const item = products[card.dataset.product];
+  if (!item) return;
+  const hint = document.createElement('span');
+  hint.className = 'price-hint';
+  hint.textContent = 'Узнать цену';
+  card.querySelector('.product-photo').append(hint);
+  const popup = document.createElement('span');
+  popup.className = 'price-popup';
+  popup.setAttribute('aria-hidden', 'true');
+  popup.innerHTML = priceHTML(item);
+  card.append(popup);
+  card.setAttribute('aria-label', item.name + ' — узнать цену и подробности');
+});
+
+function closePrice() {
+  if (!priceCard) return;
+  priceCard.classList.remove('price-open');
+  priceCard.querySelector('.price-hint').textContent = 'Узнать цену';
+  const item = products[priceCard.dataset.product];
+  priceCard.setAttribute('aria-label', item.name + ' — узнать цену и подробности');
+  priceCard = null;
+}
+
+function revealPrice(card) {
+  closePrice();
+  priceCard = card;
+  const item = products[card.dataset.product];
+  card.classList.add('price-open');
+  card.querySelector('.price-hint').textContent = 'Подробнее';
+  card.setAttribute('aria-label', item.name + ', ' + priceLabel(item) + ' за 1 кг. Подробнее');
+  const headerBottom = document.querySelector('.header').getBoundingClientRect().bottom;
+  const cardTop = card.getBoundingClientRect().top;
+  // Keep the price above the entire photo and clear of the sticky header.
+  if (cardTop < headerBottom + 58) {
+    window.scrollBy({ top: cardTop - headerBottom - 58, behavior: 'instant' });
+  }
+}
 
 const byId = id => document.getElementById(id);
 const menu = byId('menu');
@@ -56,7 +104,7 @@ function showCatalog() {
   const rows = Object.entries(products).map(([id, item]) =>
     '<button class="catalog-row" type="button" data-product="' + id + '">' +
     '<img width="96" height="70" src="assets/art/' + (item.image || id) + '.webp" alt="">' +
-    '<span><b>' + item.name + '</b>' + item.serve + '</span></button>'
+    '<span><b>' + item.name + '</b><span class="catalog-price">' + priceHTML(item) + '</span>' + item.serve + '</span></button>'
   ).join('');
   showDetails('Японская лапша', 'Каталог продукции',
     '<div class="catalog-list">' + rows + '</div><button class="action" data-action="request">Уточнить условия поставки</button>');
@@ -66,6 +114,7 @@ function showProduct(id) {
   const item = products[id];
   if (!item) return;
   showDetails(item.name, 'Каталог продукции',
+    '<div class="detail-price">' + priceHTML(item) + '</div>' +
     '<img class="bowl" src="assets/art/' + (item.image || id) + '.webp" alt="' + item.name + '">' +
     '<p>' + item.text + '</p><p>' + item.serve + '</p>' +
     '<button type="button" class="action" data-action="request" data-selection="' + id + '">Запросить условия поставки</button>' +
@@ -100,6 +149,7 @@ function showRequest(kind, selection) {
 
 document.addEventListener('click', event => {
   const trigger = event.target.closest('button, a, dialog');
+  if (priceCard && trigger !== priceCard) closePrice();
   if (!trigger) return;
   if (trigger instanceof HTMLDialogElement) {
     const rect = trigger.getBoundingClientRect();
@@ -111,7 +161,14 @@ document.addEventListener('click', event => {
   if (trigger.hasAttribute('data-dismiss')) return trigger.closest('dialog').close();
   if (trigger.matches('a[href^="#"]') && menu.open) menu.close();
   const { action, product, selection } = trigger.dataset;
-  if (product) return showProduct(product);
+  if (product) {
+    if (trigger.matches('.noodle') && (event.pointerType === 'touch' || (touchInput.matches && event.detail > 0)) && priceCard !== trigger) {
+      revealPrice(trigger);
+      return;
+    }
+    closePrice();
+    return showProduct(product);
+  }
   if (action === 'menu') openDialog(menu);
   if (action === 'catalog') showCatalog();
   if (action === 'production') showProduction();
@@ -177,4 +234,26 @@ byId('save').addEventListener('click', () => {
   setTimeout(() => URL.revokeObjectURL(link.href), 10000);
 });
 
-// Background motion is optional. Text and controls are visible even without JS.
+// Escape dismisses the mobile price preview without opening another panel.
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') closePrice();
+});
+
+// Progressive, one-time entrance effects; content stays visible without script
+// or when the visitor has requested reduced motion.
+if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.remove('reveal-wait');
+      entry.target.classList.add('reveal-in');
+      observer.unobserve(entry.target);
+    });
+  }, {threshold: 0.06});
+  const targets = document.querySelectorAll('.advantages, .section-heading, .noodle, .production-copy, .partners-copy, .company, .footer');
+  targets.forEach(el => {
+    if (el.getBoundingClientRect().top < window.innerHeight - 30) return;
+    el.classList.add('reveal-wait');
+    observer.observe(el);
+  });
+}
