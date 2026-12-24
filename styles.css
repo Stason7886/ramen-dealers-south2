@@ -199,3 +199,7 @@ html:has(dialog[open]) {overflow:hidden}
 .production-photo{object-position:center 62%}
 
 .bowl[src$="/ramen-straight.webp"],.catalog-row img[src$="/ramen-straight.webp"]{aspect-ratio:1.55;object-fit:cover;height:auto}
+
+/* Bring the ramen product photo to the same close-up scale as adjacent cards. */
+.noodle[data-product="ramen"] .product-photo img{transform:scale(2.35);transform-origin:50% 53%}
+.noodle[data-product="ramen"]:hover .product-photo img{transform:scale(2.49)}
