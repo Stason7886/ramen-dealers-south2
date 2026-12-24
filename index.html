@@ -151,12 +151,22 @@
         <a href="#partners">Сотрудничество</a>
         <button type="button" data-action="contact">Контакты</button>
       </nav>
-      <div class="socials" aria-hidden="true">
-        <svg viewBox="0 0 26 22"><path d="M24 1c1.2-.45 1.65.44 1.34 1.98l-4.08 17.1c-.28 1.3-1.06 1.57-2.17.77l-6.24-4.59-3.09 3.03c-.35.33-.64.61-1.31.61l.47-6.38L20.6 3.95c.47-.42-.09-.62-.69-.24L6.15 12.5.86 10.87c-1.16-.36-1.11-1.18.23-1.67Z"/></svg>
-        <svg viewBox="0 0 28 20"><path d="M1 2h4c.72 0 1.12.43 1.47 1.24C8.42 8.47 10.3 10.5 11 10.5c.58 0 .7-.58.7-1.42V5.4c-.1-2.09-1.17-2.26-1.17-2.87 0-.3.3-.53.82-.53h4.43c.62 0 .86.32.86 1.05v6c0 .64.26.85.46.85.52 0 1.06-.33 2.02-1.4 1.97-2.2 3.36-5.64 3.36-5.64.25-.53.54-.86 1.28-.86h3.26c.93 0 1.12.52.93 1.14-.39 1.95-4.5 7.13-4.5 7.13-.38.55-.53.83 0 1.47.39.43 4.1 3.67 4.55 5.28.24.79-.16 1.21-.86 1.21h-3.8c-.88 0-1.32-.5-2.17-1.33-.89-.87-3.08-3.53-4.04-3.53-.5 0-.66.34-.66 1.19v2.52c0 .7-.2 1.15-2.11 1.15-3.15 0-6.67-1.9-9.33-5.45C1.49 7.96.42 4.19.24 3.03.13 2.38.37 2 1 2Z"/></svg>
-        <svg viewBox="0 0 26 20"><path fill-rule="evenodd" d="M25 4Q24.45 1.8 22 1.55a98 98 0 0 0-18 0Q1.55 1.8 1 4a38.3 38.3 0 0 0 0 12q.55 2.2 3 2.45a98 98 0 0 0 18 0q2.45-.25 3-2.45a38.3 38.3 0 0 0 0-12ZM10.4 5.9l7 4.1-7 4.1Z"/></svg>
+      <div class="socials" role="group" aria-label="Мессенджеры">
+        <span role="img" aria-label="Telegram" title="Telegram"><svg viewBox="0 0 26 22"><path d="M24 1c1.2-.45 1.65.44 1.34 1.98l-4.08 17.1c-.28 1.3-1.06 1.57-2.17.77l-6.24-4.59-3.09 3.03c-.35.33-.64.61-1.31.61l.47-6.38L20.6 3.95c.47-.42-.09-.62-.69-.24L6.15 12.5.86 10.87c-1.16-.36-1.11-1.18.23-1.67Z"/></svg></span>
+        <span role="img" aria-label="WhatsApp" title="WhatsApp">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 17.2A9.8 9.8 0 1 1 7.4 21L2.2 22.3Z" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linejoin="round"/>
+            <path d="M8 6.6c-.7 0-1.9 1.5-1.9 2.9 0 2.8 4.8 8.4 9.2 8.4 1.4 0 2.9-1 2.9-2.6 0-.4-2.8-1.8-3.2-1.8-.5 0-1.1 1.6-1.7 1.6-.8 0-4-2.5-4-3.6 0-.5 1.3-1.2 1.3-1.9L9.4 7c-.2-.4-.7-.4-1.4-.4Z"/>
+          </svg>
+        </span>
+        <span role="img" aria-label="MAX" title="MAX">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 1C5.5 1 1 5.8 1 12c0 3 .8 5.4.7 9.3-.04 1.6 1.7 2.1 3 1l2-1.6A11 11 0 1 0 12 1Zm0 5.4a5.6 5.6 0 1 1-3.2 10.2l-2.1 1.3c.2-2.5-.4-4.1-.4-5.9A5.6 5.6 0 0 1 12 6.4Z"/></svg>
+        </span>
       </div>
-      <small>© 2026 Ramen Dealers. Все права защищены</small>
+      <div class="footer__legal">
+        <a href="privacy.html">Политика конфиденциальности</a>
+        <small>© 2026 Ramen Dealers south</small>
+      </div>
     </footer>
   </div>
 
@@ -182,7 +192,7 @@
     <button class="close" type="button" aria-label="Закрыть" data-dismiss><svg><use href="#close"/></svg></button>
     <p class="tag">Ramen Dealers south</p>
     <h2 id="inquiry-title">Оставить заявку</h2>
-    <form id="request-form">
+    <form id="request-form" method="dialog">
       <label>Ваше имя<input type="text" name="person" required autocomplete="name" maxlength="80" placeholder="Как к вам обращаться?" pattern=".*\S.*"></label>
       <label>Телефон или электронная почта<input type="text" name="contact" required autocomplete="off" maxlength="120" placeholder="+7 … или mail@example.ru"></label>
       <label>Вид лапши
@@ -194,6 +204,7 @@
       </label>
       <label>Комментарий<textarea name="message" maxlength="1500" rows="3" placeholder="Город, объём поставки или вопрос"></textarea></label>
       <p class="note">Форма подготовит текст для копирования. Данные останутся на вашем устройстве.</p>
+      <a class="privacy-link" href="privacy.html" target="_blank" rel="noopener">Политика конфиденциальности</a>
       <button type="submit" class="action">Подготовить заявку</button>
     </form>
     <div id="draft" hidden>
