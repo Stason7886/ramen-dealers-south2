@@ -26,7 +26,7 @@
   <link rel="icon" href="assets/icon.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="assets/icon.png">
   <link rel="stylesheet" href="styles.css?v=4c13872242">
-  <script src="script.js?v=8e006ce07e" defer></script>
+  <script src="script.js?v=d7c3e5d9ea" defer></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -140,21 +140,22 @@
     <form id="request-form" method="dialog">
       <label>Ваше имя<input type="text" name="person" required autocomplete="name" maxlength="80" placeholder="Как к вам обращаться?" pattern=".*\S.*"></label>
       <label>Телефон или электронная почта<input type="text" name="contact" required autocomplete="off" maxlength="120" placeholder="+7 … или mail@example.ru"></label>
-      <label>Вид лапши
+      <label>Продукция
         <select name="product">
           <option value="all">Весь ассортимент</option>
           <option value="ramen">Рамен</option><option value="udon">Удон</option>
-          <option value="soba">Соба</option><option value="egg">WOK-лапша</option>
+          <option value="gyoza">Тесто для гёдза</option>
         </select>
       </label>
       <label>Комментарий<textarea name="message" maxlength="1500" rows="3" placeholder="Город, объём поставки или вопрос"></textarea></label>
-      <p class="note">Форма подготовит текст для копирования. Данные останутся на вашем устройстве.</p>
+      <p class="note">Откроется почтовое приложение с готовым письмом. Для отправки подтвердите письмо в приложении.</p>
       <a class="privacy-link" href="privacy.html" target="_blank" rel="noopener">Политика конфиденциальности</a>
-      <button type="submit" class="action">Подготовить заявку</button>
+      <button type="submit" class="action">Отправить заявку</button>
     </form>
     <div id="draft" hidden>
       <label>Текст заявки<textarea id="draft-text" rows="8" readonly></textarea></label>
       <p class="note" role="status" id="copy-status"></p>
+      <a class="action" id="mail-link">Открыть почтовое приложение</a>
       <div class="actions">
         <button type="button" class="action" id="copy">Скопировать</button>
         <button type="button" class="action action--ghost" id="save">Скачать .txt</button>

@@ -145,7 +145,7 @@ function showCompany() {
 function showRequest(kind, selection) {
   inquiryType = kind;
   byId('inquiry-title').textContent = titles[kind];
-  form.elements.product.value = selection || 'all';
+  form.elements.product.value = ['ramen', 'udon', 'gyoza'].includes(selection) ? selection : 'all';
   form.hidden = false;
   draft.hidden = true;
   openDialog(inquiry);
@@ -183,7 +183,7 @@ document.addEventListener('click', event => {
 menu.addEventListener('close', () => menuToggle.setAttribute('aria-expanded', 'false'));
 
 
-// The request stays in the browser. No address or server endpoint has been set.
+// Prepare a mailto draft locally; the visitor explicitly sends the message in their mail app.
 form.elements.contact.addEventListener('input', event => event.target.setCustomValidity(''));
 form.addEventListener('submit', event => {
   event.preventDefault();
@@ -208,9 +208,16 @@ form.addEventListener('submit', event => {
   form.hidden = true;
   draft.hidden = false;
   byId('inquiry-title').textContent = 'Заявка готова';
-  statusLine.textContent = 'Текст можно скопировать или скачать. Заявка не отправлена.';
+  const mailLink = byId('mail-link');
+  const address = 'Stasond86@mail.ru';
+  const mailSubject = subject + ' — Ramen Dealers south';
+  const mailUrl = 'mailto:' + address + '?subject=' + encodeURIComponent(mailSubject)
+    + '&body=' + encodeURIComponent(letter.value.replace(/\r?\n/g, '\r\n'));
+  mailLink.href = mailUrl;
+  statusLine.textContent = 'Подтвердите отправку письма в почтовом приложении. Если оно не открылось, воспользуйтесь кнопкой ниже или скопируйте текст. Заявка ещё не отправлена.';
   inquiry.scrollTop = 0;
-  byId('copy').focus({preventScroll:true});
+  mailLink.focus({preventScroll:true});
+  mailLink.click();
 });
 
 byId('edit').addEventListener('click', () => {
