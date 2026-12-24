@@ -261,3 +261,12 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
     observer.observe(el);
   });
 }
+
+// Switch the pinned header to a translucent glass surface after scrolling.
+const stickyHeader = document.querySelector('.header');
+function updateHeader() {
+  stickyHeader.classList.toggle('is-scrolled', window.scrollY > 8);
+}
+updateHeader();
+window.addEventListener('scroll', updateHeader, { passive: true });
+window.addEventListener('pageshow', updateHeader);

@@ -12,7 +12,10 @@ button,a{color:inherit;cursor:pointer;text-decoration:none;-webkit-tap-highlight
 .skip{position:fixed;z-index:90;transform:translateY(-150%);background:#171717;padding:10px}.skip:focus{transform:none}
 .site{max-width:1920px;margin:auto;overflow:clip}
 .wrap{padding-inline:var(--pad);max-width:1600px;margin-inline:auto;width:100%}
-.header{position:sticky;top:0;z-index:30;background:#080808f5;border-bottom:1px solid #252525;backdrop-filter:blur(14px);padding-top:env(safe-area-inset-top,0px)}
+.header{position:sticky;top:0;z-index:30;background:#080808;border-bottom:1px solid #252525;padding-top:env(safe-area-inset-top,0px);transition:background-color .28s,border-color .28s,box-shadow .28s}
+.header.is-scrolled{background:rgba(8,8,8,.73);-webkit-backdrop-filter:blur(18px) saturate(118%);backdrop-filter:blur(18px) saturate(118%);border-color:#ffffff24;box-shadow:0 5px 24px #0004}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.header.is-scrolled{background:rgba(8,8,8,.92)}}
+@media(prefers-reduced-transparency:reduce){.header.is-scrolled{background:#080808;-webkit-backdrop-filter:none;backdrop-filter:none}}
 .header-inner{display:flex;align-items:center;gap:clamp(12px,1.8vw,30px);height:var(--header)}
 .brand,.footer__brand{display:flex;align-items:center;gap:10px;flex:none}
 .brand img{width:43px;height:65px;object-fit:contain}
@@ -256,9 +259,9 @@ html:has(dialog[open]) {overflow:hidden}
 /* Round tap affordance. The pulse starts when a product enters view. */
 .catalog-price-help{font-size:13px;color:#c9c9c9;margin-top:9px;line-height:1.45}
 .price-help-touch{display:none}
-.price-hint{width:44px;height:44px;min-height:0;top:12px;right:12px;padding:0;display:grid;place-items:center;background:var(--red);border:1px solid #ff756f;border-radius:50%;box-shadow:0 3px 12px #0008;font-size:24px;font-weight:700;line-height:1;isolation:isolate}
+.price-hint{width:34px;height:34px;min-height:0;top:10px;right:10px;padding:0;display:grid;place-items:center;background:var(--red);border:1px solid #ff756f;border-radius:50%;box-shadow:0 3px 12px #0008;font-size:19px;font-weight:700;line-height:1;isolation:isolate}
 .price-hint::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid #ff5558;opacity:0;pointer-events:none}
-.noodle.price-open .price-hint{background:#111;border-color:#f5f3ed;font-size:23px;font-family:Arial,sans-serif}
+.noodle.price-open .price-hint{background:#111;border-color:#f5f3ed;font-size:19px;font-family:Arial,sans-serif}
 @media(prefers-reduced-motion:no-preference){
   @keyframes tapRipple{0%{opacity:0;transform:scale(1)}12%{opacity:.85;transform:scale(1)}65%,100%{opacity:0;transform:scale(1.43)}}
   .noodle:not(.reveal-wait):not(.price-open):not(:focus-visible) .price-hint::after{animation:tapRipple 2.15s ease-out 4}
@@ -275,6 +278,6 @@ html:has(dialog[open]) {overflow:hidden}
 @media(max-width:699px){
   .catalog-price-help{font-size:12px;margin-top:7px}
   .price-help-touch{display:inline}.price-help-desktop{display:none}
-  .price-hint{width:40px;height:40px;top:10px;right:10px;font-size:23px}
-  .noodle.price-open .price-hint{font-size:21px}
+  .price-hint{width:30px;height:30px;top:9px;right:9px;font-size:17px}
+  .noodle.price-open .price-hint{font-size:17px}
 }
