@@ -319,3 +319,19 @@ if (partnerSection) {
     partnerSection.classList.add('steam-active');
   }
 }
+
+// Draw every heading accent once, as it comes into view.
+if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const brushObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.remove('brush-pending');
+      entry.target.classList.add('brush-drawn');
+      brushObserver.unobserve(entry.target);
+    }
+  }, {threshold:0.15, rootMargin:'0px 0px -18px 0px'});
+  document.querySelectorAll('.brush-line').forEach(line => {
+    line.classList.add('brush-pending');
+    brushObserver.observe(line);
+  });
+}

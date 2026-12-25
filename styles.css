@@ -240,10 +240,8 @@ html:has(dialog[open]) {overflow:hidden}
 /* Motion only for visitors who have not opted out. No recurring distracting pulses. */
 @media(prefers-reduced-motion:no-preference){
   @keyframes softReveal{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-  @keyframes accentDraw{from{opacity:.25;transform:scaleX(.25) rotate(-.6deg)}to{opacity:1;transform:scaleX(1) rotate(-.6deg)}}
   .hero-kicker,.hero h1,.hero-copy,.hero-actions{animation:softReveal .65s cubic-bezier(.22,.61,.36,1) backwards}
   .hero h1{animation-delay:.08s}.hero-copy{animation-delay:.16s}.hero-actions{animation-delay:.24s}
-  .hero .brush-line{transform-origin:left center;animation:accentDraw .8s .1s cubic-bezier(.22,.61,.36,1) backwards}
   .reveal-wait{opacity:0;transform:translateY(16px)}
   .reveal-wait:focus-within,.reveal-wait:focus{opacity:1;transform:none}
   .reveal-in{animation:softReveal .58s cubic-bezier(.22,.61,.36,1) backwards}
@@ -512,3 +510,22 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   .partner-steam span:nth-child(5){--steam-x:29%}
 }
 @media(prefers-reduced-motion:reduce){.partner-steam{display:none}}
+
+/* Hand-painted accents: reveal the actual brush silhouette from left to right. */
+.brush-line{display:block;position:relative;overflow:visible;background:none;clip-path:none}
+.brush-line::before,.brush-line::after{content:"";position:absolute;inset:0;background:var(--red);pointer-events:none}
+.brush-line::before{clip-path:polygon(0 57%,4% 43%,2% 37%,9% 28%,7% 23%,18% 17%,30% 20%,44% 7%,57% 11%,67% 0%,78% 13%,90% 22%,87% 29%,100% 43%,92% 51%,98% 58%,84% 63%,89% 70%,66% 78%,51% 84%,37% 77%,21% 90%,11% 77%,3% 82%,7% 68%)}
+.brush-line::after{opacity:.65;clip-path:polygon(6% 90%,24% 82%,49% 91%,69% 84%,80% 72%,94% 69%,80% 89%,53% 100%,22% 96%)}
+.section-brush{width:clamp(75px,11vw,150px);max-width:75%;height:6px;margin:9px 0 0}
+#company .section-brush{width:clamp(64px,8vw,115px);height:5px;margin-top:7px}
+@media(max-width:699px){
+  .section-brush{width:clamp(76px,24vw,125px);height:5px;margin-top:8px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .brush-line.brush-pending{opacity:0}
+  .brush-line.brush-drawn{animation:brushPaint .95s .16s cubic-bezier(.24,.68,.3,1) both}
+}
+@keyframes brushPaint{
+  0%{clip-path:inset(0 100% 0 0)}
+  100%{clip-path:inset(0 0 0 0)}
+}
