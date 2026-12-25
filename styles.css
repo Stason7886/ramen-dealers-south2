@@ -425,3 +425,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   .terms-bottom .btn{width:100%;min-height:48px;padding-inline:10px}
 }
 @media(max-width:359px){.terms-grid{grid-template-columns:1fr}}
+
+/* One-time logo entrance, independent of scrolling and the sticky header. */
+.brand .brand-wordmark{position:relative}
+.brand .brand-word{display:block;font:inherit;letter-spacing:inherit}
+@media(prefers-reduced-motion:no-preference){
+  .header .brand>img{animation:brandEmblemIn .65s cubic-bezier(.22,.61,.36,1) both}
+  .header .brand-word--ramen{animation:brandWordIn .55s .16s cubic-bezier(.22,.61,.36,1) both}
+  .header .brand-word--dealers{animation:brandWordIn .55s .30s cubic-bezier(.22,.61,.36,1) both}
+  .header .brand-wordmark>b{animation:brandSouthIn .62s .52s cubic-bezier(.22,.61,.36,1) both}
+  .header .brand-wordmark:after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:2px;background:linear-gradient(90deg,var(--red),transparent);pointer-events:none;transform-origin:left;animation:brandAccentIn .65s .83s ease both}
+}
+@keyframes brandEmblemIn{from{opacity:0;transform:translateX(-8px) scale(.92)}to{opacity:1;transform:none}}
+@keyframes brandWordIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes brandSouthIn{from{opacity:0;clip-path:inset(-20% 110% -20% -20%)}to{opacity:1;clip-path:inset(-20% -20% -20% -20%)}}
+@keyframes brandAccentIn{0%{opacity:0;transform:scaleX(0)}45%{opacity:.95;transform:scaleX(1)}70%{opacity:.75;transform:scaleX(1)}100%{opacity:0;transform:scaleX(1)}}
