@@ -305,3 +305,17 @@ if ('ResizeObserver' in window) {
   const headerResizeObserver = new ResizeObserver(scheduleHeaderUpdate);
   headerResizeObserver.observe(document.querySelector('.site'));
 }
+
+
+// Animate the steam only while the partner photograph is on screen.
+const partnerSection = document.querySelector('.partners');
+if (partnerSection) {
+  if ('IntersectionObserver' in window) {
+    const steamObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => entry.target.classList.toggle('steam-active', entry.isIntersecting));
+    }, {threshold:0.05});
+    steamObserver.observe(partnerSection);
+  } else {
+    partnerSection.classList.add('steam-active');
+  }
+}

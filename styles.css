@@ -483,3 +483,32 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .scroll-top:active{background:#b90610}
 @media(max-width:699px){.scroll-top{right:max(14px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px) + var(--footer-overlap,0px));width:45px;height:45px}}
 @media(prefers-reduced-motion:reduce){.scroll-top,.scroll-top:hover{transform:none}}
+
+/* Soft thermal wisps layered over the real steam in the partner photograph. */
+.partner-steam{position:absolute;inset:0 auto 0 0;width:55%;height:100%;z-index:-1;pointer-events:none;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 13%,#000 56%,transparent 73%);mask-image:linear-gradient(to bottom,transparent 0%,#000 13%,#000 56%,transparent 73%)}
+.partner-steam span{position:absolute;left:var(--steam-x);top:24%;width:var(--steam-width);height:40%;opacity:0;filter:blur(clamp(3px,.45vw,7px));background:radial-gradient(ellipse 27% 40% at 38% 75%,#f6f4f176 0%,#e1dfdd2c 48%,transparent 78%),radial-gradient(ellipse 38% 27% at 66% 48%,#f5f3ef56 0%,#d8d8d522 48%,transparent 83%),radial-gradient(ellipse 24% 29% at 48% 20%,#f3f1ed50 0%,#e4e3df1e 55%,transparent 80%);transform-origin:50% 85%}
+.partner-steam span:nth-child(1){--steam-x:26%;--steam-width:12%;--steam-drift:9%;--steam-angle:12deg;--steam-duration:7.8s;--steam-delay:-1.3s}
+.partner-steam span:nth-child(2){--steam-x:39%;--steam-width:15%;--steam-drift:-24%;--steam-angle:-19deg;--steam-duration:9.1s;--steam-delay:-5.2s}
+.partner-steam span:nth-child(3){--steam-x:48%;--steam-width:15%;--steam-drift:23%;--steam-angle:16deg;--steam-duration:8.6s;--steam-delay:-3.4s}
+.partner-steam span:nth-child(4){--steam-x:33%;--steam-width:12%;--steam-drift:-18%;--steam-angle:-12deg;--steam-duration:7.1s;--steam-delay:-6.1s}
+.partner-steam span:nth-child(5){--steam-x:42%;--steam-width:18%;--steam-drift:25%;--steam-angle:24deg;--steam-duration:10.2s;--steam-delay:-7.0s}
+@media(prefers-reduced-motion:no-preference){
+  .partner-steam span{animation:partnerSteamRise var(--steam-duration) var(--steam-delay) linear infinite;animation-play-state:paused}
+  .partners.steam-active .partner-steam span{animation-play-state:running}
+}
+@keyframes partnerSteamRise{
+  0%{opacity:0;transform:translate(0,60%) scale(.45,.6) rotate(0deg)}
+  18%{opacity:.48;transform:translate(1%,28%) scale(.72,.9) rotate(-6deg)}
+  44%{opacity:.68;transform:translate(calc(var(--steam-drift)*.4),-12%) scale(1.12,1.2) rotate(calc(var(--steam-angle)*.5))}
+  70%{opacity:.39;transform:translate(var(--steam-drift),-65%) scale(1.45,1.45) rotate(var(--steam-angle))}
+  100%{opacity:0;transform:translate(calc(var(--steam-drift)*1.5),-118%) scale(1.8,1.6) rotate(var(--steam-angle))}
+}
+@media(max-width:699px){
+  .partner-steam{inset:0 0 auto;width:100%;height:auto;aspect-ratio:1.65;z-index:1}
+  .partner-steam span:nth-child(1){--steam-x:18%}
+  .partner-steam span:nth-child(2){--steam-x:26%}
+  .partner-steam span:nth-child(3){--steam-x:34%}
+  .partner-steam span:nth-child(4){--steam-x:23%}
+  .partner-steam span:nth-child(5){--steam-x:29%}
+}
+@media(prefers-reduced-motion:reduce){.partner-steam{display:none}}
