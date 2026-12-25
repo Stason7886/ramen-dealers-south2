@@ -532,3 +532,21 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 /* Two-product assortment: wide, balanced cards on desktop; compact pair on mobile. */
 @media(min-width:700px){.noodles .product-photo{aspect-ratio:2.15;max-height:310px}.noodles .product-desc{padding-inline:3%}.noodles .product-title{left:4%}}
+
+/* Desktop photographs: preserve detail rather than enlarging raster crops. */
+@media(min-width:700px){
+  .hero-photo{
+    inset:5% 0 5% auto;
+    width:min(78%,1260px);
+    height:90%;
+    object-fit:contain;
+    object-position:right center;
+    -webkit-mask-image:linear-gradient(to bottom,transparent,#000 8%,#000 91%,transparent);
+    mask-image:linear-gradient(to bottom,transparent,#000 8%,#000 91%,transparent);
+  }
+  .noodle[data-product="ramen"] .product-photo img{
+    object-position:50% 53%;
+    transform:none;
+  }
+  .noodle[data-product="ramen"]:hover .product-photo img{transform:scale(1.045)}
+}
