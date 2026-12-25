@@ -137,7 +137,7 @@ function showProduction() {
 }
 
 function showCompany() {
-  showDetails('Ramen Dealers south', 'О компании',
+  showDetails('Ramen Dealers <span class="south-word">south</span>', 'О компании',
     '<img class="panorama" src="assets/art/pro-factory-real.webp" alt="Лапша на производственном оборудовании">' +
     '<p>Мы производим японскую лапшу для ресторанов, кафе, магазинов и домашней кухни. В нашем каталоге четыре вида лапши — от тонкой собы до плотного удона.</p>' +
     '<p>Для сотрудничества укажите в заявке ваш город, нужный вид лапши и объём поставки.</p>' +
