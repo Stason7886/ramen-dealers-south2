@@ -444,3 +444,42 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 /* Decorative, three-pixel reading progress bar along the sticky header. */
 .header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;pointer-events:none;background:var(--red);box-shadow:0 0 7px #e9091555;transform:scaleX(var(--scroll-progress,0));transform-origin:left center;transition:transform .1s linear}
 @media(prefers-reduced-motion:reduce){.header::after{transition:none}}
+
+/* A brief, subtle light sweep on primary call-to-action buttons. */
+.btn.primary,.action:not(.action--ghost){position:relative;overflow:hidden;isolation:isolate}
+.btn.primary::after,.action:not(.action--ghost)::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(112deg,transparent 32%,#ffffff20 44%,#ffffff38 50%,#ffffff20 56%,transparent 68%);transform:translateX(-110%)}
+@media(prefers-reduced-motion:no-preference){
+  @media(hover:hover) and (pointer:fine){
+    .btn.primary:hover::after,.action:not(.action--ghost):hover::after{animation:buttonShine .72s ease-out both}
+  }
+  .btn.primary:focus-visible::after,.action:not(.action--ghost):focus-visible::after,.btn.primary:active::after,.action:not(.action--ghost):active::after{animation:buttonShine .72s ease-out both}
+  @media(hover:none){.hero-actions .primary::after{animation:buttonShine .85s 1.2s ease-out both}}
+}
+@keyframes buttonShine{0%{opacity:0;transform:translateX(-110%)}15%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translateX(110%)}}
+
+/* Drawer opens from the right; link entrances are staggered. */
+.menu-toggle span{transition:transform .25s ease,opacity .2s ease}
+.menu-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+@media(prefers-reduced-motion:no-preference){
+  .dialog.drawer[open]{animation:drawerSlideIn .34s cubic-bezier(.22,.61,.36,1) both}
+  .dialog.drawer[open]::backdrop{animation:drawerBackdropIn .28s ease both}
+  .drawer[open] .drawer__links>*{animation:drawerLinkIn .35s .10s cubic-bezier(.22,.61,.36,1) both}
+  .drawer[open] .drawer__links>*:nth-child(2){animation-delay:.15s}
+  .drawer[open] .drawer__links>*:nth-child(3){animation-delay:.20s}
+  .drawer[open] .drawer__links>*:nth-child(4){animation-delay:.25s}
+  .drawer[open] .drawer__links>*:nth-child(5){animation-delay:.30s}
+}
+@keyframes drawerSlideIn{from{transform:translateX(100%)}to{transform:translateX(0)}}
+@keyframes drawerBackdropIn{from{opacity:0}to{opacity:1}}
+@keyframes drawerLinkIn{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+
+/* Floating return-to-top control, only shown after meaningful scrolling. */
+.scroll-top{position:fixed;z-index:25;right:max(20px,env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px) + var(--footer-overlap,0px));width:48px;height:48px;display:grid;place-items:center;color:var(--paper);background:#111e;border:1px solid #e90915;border-radius:50%;box-shadow:0 5px 22px #0009,0 0 15px #e909151c;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(10px);transition:opacity .2s,transform .2s,visibility .2s,background .2s}
+.scroll-top.is-visible{opacity:1;visibility:visible;pointer-events:auto;transform:none}
+.scroll-top svg{width:23px;height:23px}
+@media(hover:hover) and (pointer:fine){.scroll-top:hover{background:var(--red);transform:translateY(-3px);box-shadow:0 5px 22px #e909153d}}
+.scroll-top:active{background:#b90610}
+@media(max-width:699px){.scroll-top{right:max(14px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px) + var(--footer-overlap,0px));width:45px;height:45px}}
+@media(prefers-reduced-motion:reduce){.scroll-top,.scroll-top:hover{transform:none}}

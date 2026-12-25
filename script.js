@@ -274,6 +274,13 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
 
 // Keep the pinned header glass effect and the reading-progress line in sync.
 const stickyHeader = document.querySelector('.header');
+const scrollTopButton = document.querySelector('.scroll-top');
+const siteFooter = document.querySelector('.footer');
+scrollTopButton.addEventListener('click', () => {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelector('.header .brand').focus({preventScroll:true});
+  window.scrollTo({top:0, behavior:reduceMotion ? 'instant' : 'smooth'});
+});
 let headerFrame = 0;
 function updateHeader() {
   headerFrame = 0;
@@ -281,8 +288,11 @@ function updateHeader() {
   const distance = Math.max(0, scroller.scrollHeight - scroller.clientHeight);
   const position = Math.max(0, scroller.scrollTop);
   const progress = distance > 0 ? Math.min(1, position / distance) : 0;
+  const footerOverlap = Math.max(0, window.innerHeight - siteFooter.getBoundingClientRect().top);
   stickyHeader.classList.toggle('is-scrolled', position > 8);
   stickyHeader.style.setProperty('--scroll-progress', String(progress));
+  scrollTopButton.classList.toggle('is-visible', position > Math.min(520, scroller.clientHeight * .7));
+  scrollTopButton.style.setProperty('--footer-overlap', footerOverlap + 'px');
 }
 function scheduleHeaderUpdate() {
   if (!headerFrame) headerFrame = requestAnimationFrame(updateHeader);
