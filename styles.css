@@ -50,7 +50,7 @@ button,a{color:inherit;cursor:pointer;text-decoration:none;-webkit-tap-highlight
 .eyebrow{color:#ee2830;font-size:12px;letter-spacing:.25em;text-transform:uppercase;font-weight:700;margin-bottom:9px}
 h2{text-transform:uppercase;font-size:clamp(28px,4.2vw,59px);line-height:1.05;letter-spacing:-.035em;font-weight:700}
 .catalog{padding-block:22px 40px}.section-heading{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:24px}.text-button{display:flex;align-items:center;gap:10px;padding:12px 0;font-size:13px;white-space:nowrap}
-.noodles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.noodles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
 .noodle{display:flex;flex-direction:column;text-align:left;min-width:0;gap:11px}.product-photo{position:relative;overflow:hidden;display:block;width:100%;aspect-ratio:1.55;border:1px solid #45413b;border-radius:16px;background:#1a1714}
 .product-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000d,transparent 63%);pointer-events:none}
 .product-photo img{width:100%;height:100%;object-fit:cover;transition:transform .35s}.noodle:hover img{transform:scale(1.06)}
@@ -529,3 +529,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   0%{clip-path:inset(0 100% 0 0)}
   100%{clip-path:inset(0 0 0 0)}
 }
+
+/* Two-product assortment: wide, balanced cards on desktop; compact pair on mobile. */
+@media(min-width:700px){.noodles .product-photo{aspect-ratio:2.15;max-height:310px}.noodles .product-desc{padding-inline:3%}.noodles .product-title{left:4%}}
