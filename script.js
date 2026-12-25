@@ -6,7 +6,8 @@ const products = {
     price: 350,
     image: 'ramen-straight',
     text: 'При производстве рамена муку и яичные продукты соединяют с особым водным раствором солей и щёлочи. Благодаря ему лапша приобретает мягкую, эластичную текстуру, характерный оттенок и вкус. После замеса тесто тщательно раскатывают в пласты и нарезают на японском оборудовании с подобранной скоростью обработки.',
-    serve: 'Для шою-рамена, мисо-рамена и острых супов.'
+    serve: 'Для шою-рамена, мисо-рамена и острых супов.',
+    preparation: 'Рекомендации по приготовлению: лапшу размораживать постепенно, не подогревая. Варить в большом количестве воды 1-3 минуты при умеренном кипении.'
   },
   udon: {
     name: 'Удон',
@@ -120,7 +121,7 @@ function showProduct(id) {
   showDetails(item.name, 'Каталог продукции',
     '<div class="detail-price">' + priceHTML(item) + '</div>' +
     '<img class="bowl" src="assets/art/' + (item.image || id) + '.webp" alt="' + item.name + '">' +
-    '<p>' + item.text + '</p><p>' + item.serve + '</p>' +
+    '<p>' + item.text + '</p><p>' + (item.preparation || item.serve) + '</p>' +
     '<button type="button" class="action" data-action="request" data-selection="' + id + '">Запросить условия поставки</button>' +
     '<button type="button" class="back" data-action="catalog">Весь каталог</button>');
 }
