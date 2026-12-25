@@ -272,11 +272,26 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
   });
 }
 
-// Switch the pinned header to a translucent glass surface after scrolling.
+// Keep the pinned header glass effect and the reading-progress line in sync.
 const stickyHeader = document.querySelector('.header');
+let headerFrame = 0;
 function updateHeader() {
-  stickyHeader.classList.toggle('is-scrolled', window.scrollY > 8);
+  headerFrame = 0;
+  const scroller = document.scrollingElement || document.documentElement;
+  const distance = Math.max(0, scroller.scrollHeight - scroller.clientHeight);
+  const position = Math.max(0, scroller.scrollTop);
+  const progress = distance > 0 ? Math.min(1, position / distance) : 0;
+  stickyHeader.classList.toggle('is-scrolled', position > 8);
+  stickyHeader.style.setProperty('--scroll-progress', String(progress));
+}
+function scheduleHeaderUpdate() {
+  if (!headerFrame) headerFrame = requestAnimationFrame(updateHeader);
 }
 updateHeader();
-window.addEventListener('scroll', updateHeader, { passive: true });
-window.addEventListener('pageshow', updateHeader);
+window.addEventListener('scroll', scheduleHeaderUpdate, { passive: true });
+window.addEventListener('resize', scheduleHeaderUpdate, { passive: true });
+window.addEventListener('pageshow', scheduleHeaderUpdate);
+if ('ResizeObserver' in window) {
+  const headerResizeObserver = new ResizeObserver(scheduleHeaderUpdate);
+  headerResizeObserver.observe(document.querySelector('.site'));
+}

@@ -440,3 +440,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 @keyframes brandWordIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes brandSouthIn{from{opacity:0;clip-path:inset(-20% 110% -20% -20%)}to{opacity:1;clip-path:inset(-20% -20% -20% -20%)}}
 @keyframes brandAccentIn{0%{opacity:0;transform:scaleX(0)}45%{opacity:.95;transform:scaleX(1)}70%{opacity:.75;transform:scaleX(1)}100%{opacity:0;transform:scaleX(1)}}
+
+/* Decorative, three-pixel reading progress bar along the sticky header. */
+.header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;pointer-events:none;background:var(--red);box-shadow:0 0 7px #e9091555;transform:scaleX(var(--scroll-progress,0));transform-origin:left center;transition:transform .1s linear}
+@media(prefers-reduced-motion:reduce){.header::after{transition:none}}
