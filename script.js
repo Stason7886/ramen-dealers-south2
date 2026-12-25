@@ -264,7 +264,7 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
       observer.unobserve(entry.target);
     });
   }, {threshold: 0.06});
-  const targets = document.querySelectorAll('.advantages, .section-heading, .noodle, .production-copy, .partners-copy, .company, .footer');
+  const targets = document.querySelectorAll('.advantages, .section-heading, .noodle, .production-copy, .terms-card, .terms-bottom, .partners-copy, .company, .footer');
   targets.forEach(el => {
     if (el.getBoundingClientRect().top < window.innerHeight - 30) return;
     el.classList.add('reveal-wait');

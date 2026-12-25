@@ -25,8 +25,8 @@
   <meta name="twitter:image:alt" content="Ramen Dealers south — рамен на фоне японского пейзажа">
   <link rel="icon" href="assets/icon.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="assets/icon.png">
-  <link rel="stylesheet" href="styles.css?v=d4d3a69780">
-  <script src="script.js?v=3a6f9f3acd" defer></script>
+  <link rel="stylesheet" href="styles.css?v=53c39c4e08">
+  <script src="script.js?v=9d3279cfca" defer></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -44,7 +44,7 @@
       <div class="header-inner wrap">
         <a class="brand" href="#home" aria-label="Ramen Dealers south — на главную"><img src="assets/logo.webp" alt="" width="1326" height="2048"><span>RAMEN<br>DEALERS<br><b>SOUTH</b></span></a>
         <p class="header-caption">Производство<br>профессиональной<br>лапши</p>
-        <nav class="nav nav--top" aria-label="Основное меню"><a href="#catalog">Продукция</a><a href="#production">Производство</a><a href="#partners">Условия</a><a href="#company">О нас</a><a href="#contacts">Контакты</a></nav>
+        <nav class="nav nav--top" aria-label="Основное меню"><a href="#catalog">Продукция</a><a href="#production">Производство</a><a href="#terms">Условия</a><a href="#company">О нас</a><a href="#contacts">Контакты</a></nav>
         <button class="btn outline header-cta" type="button" data-action="partner">Стать партнёром<svg aria-hidden="true"><use href="#arrow"/></svg></button>
         <button type="button" class="menu-toggle" aria-label="Открыть меню" aria-controls="menu" aria-expanded="false" data-action="menu"><span></span><span></span><span></span></button>
       </div>
@@ -73,6 +73,32 @@
           <button class="btn outline" type="button" data-action="production">Подробнее<svg aria-hidden="true"><use href="#arrow"/></svg></button>
         </div>
       </section>
+      <section class="terms wrap" id="terms" aria-labelledby="terms-title">
+        <div class="section-heading"><div><p class="eyebrow">Сотрудничество</p><h2 id="terms-title">Условия сотрудничества</h2></div></div>
+        <ul class="terms-grid">
+          <li class="terms-card">
+            <span class="terms-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 3 12 6.5v13L16 29 4 22.5v-13L16 3Zm0 13L4 9.5m12 6.5 12-6.5M16 16v13M10 6.3l12 6.5v5"/></svg></span>
+            <h3>Минимальный заказ</h3><p class="terms-value terms-value--accent">От 20 кг</p>
+            <p class="terms-text">В черте города Кисловодска. За городом — по согласованию.</p>
+          </li>
+          <li class="terms-card">
+            <span class="terms-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="26" height="18" rx="3"/><path d="M3 12.5h26M8 20h5m9 0h2"/></svg></span>
+            <h3>Условия оплаты</h3><p class="terms-value">Безналичный расчёт</p>
+            <p class="terms-text">Индивидуальные условия для постоянных партнёров.</p>
+          </li>
+          <li class="terms-card">
+            <span class="terms-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h17v16H3zM20 13h6l4 6v4H20M24 13v6h6"/><circle cx="9" cy="25" r="3" fill="#151515"/><circle cx="25" cy="25" r="3" fill="#151515"/></svg></span>
+            <h3>Доставка</h3><p class="terms-value">По Югу России</p>
+            <p class="terms-text">Стоимость и график поставок согласуем при заказе.</p>
+          </li>
+          <li class="terms-card">
+            <span class="terms-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3v26M5 9.5l22 13M5 22.5l22-13M12 6l4 4 4-4m-8 20 4-4 4 4M4 14l5-1-1-5M24 24l-1-5 5-1M4 18l5 1-1 5M24 8l-1 5 5 1"/></svg></span>
+            <h3>Форматы продукции</h3><p class="terms-value">Охлаждённая и замороженная</p>
+            <p class="terms-text">Подберём формат под потребности вашего бизнеса.</p>
+          </li>
+        </ul>
+        <div class="terms-bottom"><p>Пробные партии и специальные условия для постоянных клиентов — по согласованию.</p><button class="btn primary" type="button" data-action="partner">Обсудить условия сотрудничества</button></div>
+      </section>
       <section class="partners" id="partners" aria-labelledby="partners-title">
         <img class="partner-photo" src="assets/art/ramen-hero.webp" alt="Рамен с яйцом, зеленью и лапшой" loading="lazy">
         <div class="partners-copy"><h2 id="partners-title">Станьте<br>нашим партнёром</h2><p>Стабильные поставки профессиональной лапши для вашего бизнеса.</p><button class="btn primary" type="button" data-action="partner">Получить коммерческое предложение<svg aria-hidden="true"><use href="#arrow"/></svg></button></div>
@@ -93,7 +119,7 @@
         <a href="#catalog">Продукция</a>
         <a href="#production">Производство</a>
         <a href="#company">О компании</a>
-        <a href="#partners">Сотрудничество</a>
+        <a href="#terms">Сотрудничество</a>
         <button type="button" data-action="contact">Контакты</button>
       </nav>
       <div class="socials" role="group" aria-label="Мессенджеры">
@@ -122,7 +148,7 @@
       <a href="#catalog">Продукция</a>
       <a href="#production">О производстве</a>
       <a href="#company">О компании</a>
-      <a href="#partners">Сотрудничество</a>
+      <a href="#terms">Сотрудничество</a>
       <button type="button" data-action="contact">Контакты</button>
     </nav>
     <button type="button" class="action" data-action="request">Оставить заявку</button>

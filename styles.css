@@ -385,3 +385,43 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .brand b,.footer__south{display:block;width:max-content;color:var(--red);font-size:1.22em;margin-top:3px;line-height:.83}
 .company h2 .south-word{color:var(--red)}
 .footer small .south-word{font-size:1.32em}
+
+/* Cooperation conditions */
+.terms{padding-block:clamp(32px,4.4vw,65px);border-top:1px solid #242424}
+.terms h2{font-size:clamp(27px,3.75vw,55px)}
+.terms .section-heading{margin-bottom:clamp(19px,2.2vw,30px)}
+.terms-grid{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,22px)}
+.terms-card{min-width:0;padding:clamp(16px,2vw,26px);border:1px solid #303030;border-radius:14px;background:linear-gradient(145deg,#181818,#101010 75%);display:flex;flex-direction:column;align-items:flex-start;gap:10px;transition:border-color .25s,transform .25s,box-shadow .25s}
+.terms-icon{display:grid;place-items:center;width:49px;height:49px;border:1px solid #e9091545;background:#e9091510;border-radius:13px;color:#ff4149;margin-bottom:5px;transition:transform .3s,background .3s}
+.terms-icon svg{width:29px;height:29px}
+.terms-card h3{margin:0;color:#d4d4d4;line-height:1.4;font-size:14px;font-weight:400}
+.terms-value{font-weight:700;line-height:1.21;font-size:clamp(18px,1.65vw,25px);overflow-wrap:break-word}
+.terms-value--accent{color:#fff;font-size:clamp(24px,2.5vw,37px);letter-spacing:-.035em}
+.terms-text{color:#c0c0c0;font-size:14px;line-height:1.5}
+.terms-bottom{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:24px;padding-top:20px;border-top:1px solid #2b2b2b}
+.terms-bottom p{max-width:570px;color:#c6c6c6;font-size:15px;line-height:1.6}
+.terms-bottom .btn{flex:none;text-align:center}
+@media(hover:hover) and (pointer:fine){
+  .terms-card:hover{transform:translateY(-4px);border-color:#e9091570;box-shadow:0 12px 30px #e909150f}
+  .terms-card:hover .terms-icon{transform:translateY(-2px) scale(1.06);background:#e9091528}
+}
+@media(prefers-reduced-motion:no-preference){
+  .terms-card.reveal-in:nth-child(2){animation-delay:70ms}
+  .terms-card.reveal-in:nth-child(3){animation-delay:140ms}
+  .terms-card.reveal-in:nth-child(4){animation-delay:210ms}
+}
+@media(max-width:950px){.terms-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:699px){
+  .terms h2{font-size:clamp(24px,6.1vw,36px);overflow-wrap:normal}
+  .terms-card{padding:15px 12px;gap:8px;border-radius:11px}
+  .terms-icon{width:42px;height:42px;border-radius:10px;margin-bottom:3px}
+  .terms-icon svg{width:25px;height:25px}
+  .terms-card h3{font-size:13px}
+  .terms-value{font-size:clamp(15px,4.1vw,20px)}
+  .terms-value--accent{font-size:26px}
+  .terms-text{font-size:13px}
+  .terms-bottom{flex-direction:column;align-items:stretch;gap:14px;margin-top:18px;padding-top:16px}
+  .terms-bottom p{font-size:14px}
+  .terms-bottom .btn{width:100%;min-height:48px;padding-inline:10px}
+}
+@media(max-width:359px){.terms-grid{grid-template-columns:1fr}}
