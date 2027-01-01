@@ -25,8 +25,8 @@
   <meta name="twitter:image:alt" content="Ramen Dealers south — рамен на фоне японского пейзажа">
   <link rel="icon" href="assets/icon.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="assets/icon.png">
-  <link rel="stylesheet" href="styles.css?v=e08215cb3f">
-  <script src="script.js?v=de8424b65e" defer></script>
+  <link rel="stylesheet" href="styles.css?v=7cb73c839b">
+  <script src="script.js?v=b53dd61b74" defer></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -152,7 +152,13 @@
     </footer>
   </div>
 
-  <button class="scroll-top" type="button" aria-label="Вернуться наверх" title="Наверх"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7M12 5v14"/></svg></button>
+  <div class="floating-chat floating-control">
+    <button type="button" class="chat-toggle" aria-label="Мессенджеры" aria-expanded="false" aria-controls="chat-links">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="white"><path d="M12 2C5.9 2 1 6.3 1 11.7c0 2.5 1.1 4.8 3 6.5L2.6 22l5.3-1.5c1.3.5 2.7.8 4.1.8 6.1 0 11-4.3 11-9.6S18.1 2 12 2Z"/><g fill="#dc0712"><circle cx="7.5" cy="11.7" r="1.35"/><circle cx="12" cy="11.7" r="1.35"/><circle cx="16.5" cy="11.7" r="1.35"/></g></svg>
+    </button>
+    <div id="chat-links" role="group" aria-label="Написать нам" inert></div>
+  </div>
+  <button class="scroll-top floating-control" type="button" aria-label="Вернуться наверх" title="Наверх"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7M12 5v14"/></svg></button>
 
   <dialog class="dialog drawer" id="menu" aria-label="Меню">
     <button class="close" type="button" aria-label="Закрыть меню" data-dismiss><svg><use href="#close"/></svg></button>

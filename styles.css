@@ -458,12 +458,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 @keyframes drawerLinkIn{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
 
 /* Floating return-to-top control, only shown after meaningful scrolling. */
-.scroll-top{position:fixed;z-index:25;right:max(20px,env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px) + var(--footer-overlap,0px));width:48px;height:48px;display:grid;place-items:center;color:var(--paper);background:#111e;border:1px solid #e90915;border-radius:50%;box-shadow:0 5px 22px #0009,0 0 15px #e909151c;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(10px);transition:opacity .2s,transform .2s,visibility .2s,background .2s}
-.scroll-top.is-visible{opacity:1;visibility:visible;pointer-events:auto;transform:none}
+.floating-control{position:fixed;z-index:25;right:max(20px,env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px) + var(--footer-overlap,0px));width:48px;height:48px;display:grid;place-items:center;color:var(--paper);background:#111e;border:1px solid #e90915;border-radius:50%;box-shadow:0 5px 22px #0009,0 0 15px #e909151c;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(10px);transition:opacity .2s,transform .2s,visibility .2s,background .2s}
+.floating-control.is-visible{opacity:1;visibility:visible;pointer-events:auto;transform:none}
 .scroll-top svg{width:23px;height:23px}
 @media(hover:hover) and (pointer:fine){.scroll-top:hover{background:var(--red);transform:translateY(-3px);box-shadow:0 5px 22px #e909153d}}
 .scroll-top:active{background:#b90610}
-@media(max-width:699px){.scroll-top{right:max(14px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px) + var(--footer-overlap,0px));width:45px;height:45px}}
+@media(max-width:699px){.floating-control{right:max(14px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px) + var(--footer-overlap,0px));width:45px;height:45px}}
 @media(prefers-reduced-motion:reduce){.scroll-top,.scroll-top:hover{transform:none}}
 
 /* Soft thermal wisps layered over the real steam in the partner photograph. */
@@ -564,3 +564,22 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .contact-channels svg{stroke:none}
 .contact-channels a:is(:hover,:focus-visible){border-color:currentColor;background:#ffffff12}
 @media(pointer:coarse){.contact-channels{gap:12px}.contact-channels a{position:relative}.contact-channels a::after{content:"";position:absolute;inset:-6px}}
+
+.floating-chat{right:auto;left:max(20px,env(safe-area-inset-left,0px));background:var(--red)}
+.chat-toggle,.floating-chat a{display:grid;place-items:center;border-radius:50%;width:100%;height:100%;color:white}
+.chat-toggle svg{width:56%;height:auto}
+#chat-links{position:absolute;bottom:calc(100% + 11px);left:-1px;width:calc(100% + 2px);display:flex;flex-direction:column;gap:9px;visibility:hidden;pointer-events:none;transition:visibility 0s .27s}
+#chat-links a{height:auto;aspect-ratio:1;background:#0b0b0bf5;border:1px solid #888;box-shadow:0 3px 12px #0007;opacity:0;transform:translateY(10px) scale(.87);transition:opacity .18s,transform .18s,border-color .18s}
+#chat-links svg{width:51%;height:51%;fill:currentColor}
+.chat-toggle[aria-expanded=true]+#chat-links{visibility:visible;pointer-events:auto;transition-delay:0s}
+.chat-toggle[aria-expanded=true]+#chat-links a{opacity:1;transform:none}
+.chat-toggle[aria-expanded=true]+#chat-links a:first-child{transition-delay:.09s}
+.chat-toggle[aria-expanded=true]+#chat-links a:nth-child(2){transition-delay:.045s}
+#chat-links a:is(:hover,:focus-visible){border-color:var(--red)}
+.chat-toggle:hover{background:#c70812}
+@media(max-width:699px){.floating-chat{left:max(14px,env(safe-area-inset-left,0px))}}
+@media(prefers-reduced-motion:no-preference){
+.floating-chat.is-visible .chat-toggle[aria-expanded=false]{animation:chat-halo 3.6s ease-out infinite}
+@keyframes chat-halo{0%{box-shadow:0 0 0 0 #ef091653}42%,100%{box-shadow:0 0 0 9px transparent}}
+}
+@media(prefers-reduced-motion:reduce){.floating-chat,#chat-links,#chat-links a{transition:none!important}}

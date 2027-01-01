@@ -189,6 +189,27 @@ scrollTopButton.addEventListener('click', () => {
   document.querySelector('.header .brand').focus({preventScroll:true});
   window.scrollTo({top:0, behavior:reduceMotion ? 'instant' : 'smooth'});
 });
+const floatingChat = document.querySelector('.floating-chat');
+const chatToggle = floatingChat.querySelector('.chat-toggle');
+const chatLinks = document.querySelector('#chat-links');
+document.querySelectorAll('.contact-channels a').forEach(link => chatLinks.append(link.cloneNode(true)));
+function setChat(open) {
+  chatToggle.setAttribute('aria-expanded', String(open));
+  chatLinks.inert = !open;
+}
+chatToggle.addEventListener('click', () => setChat(chatLinks.inert));
+document.addEventListener('click', e => {
+  if (!chatLinks.inert && !chatToggle.contains(e.target)) setChat(false);
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !chatLinks.inert) {
+    setChat(false);
+    chatToggle.focus({preventScroll:true});
+  }
+});
+floatingChat.addEventListener('focusout', e => {
+  if (e.relatedTarget && !floatingChat.contains(e.relatedTarget)) setChat(false);
+});
 let headerFrame = 0;
 function updateHeader() {
   headerFrame = 0;
@@ -199,8 +220,12 @@ function updateHeader() {
   const footerOverlap = Math.max(0, window.innerHeight - siteFooter.getBoundingClientRect().top);
   stickyHeader.classList.toggle('is-scrolled', position > 8);
   stickyHeader.style.setProperty('--scroll-progress', String(progress));
-  scrollTopButton.classList.toggle('is-visible', position > Math.min(520, scroller.clientHeight * .7));
-  scrollTopButton.style.setProperty('--footer-overlap', footerOverlap + 'px');
+  const visible = position > Math.min(520, scroller.clientHeight * .7);
+  for (const control of [scrollTopButton, floatingChat]) {
+    control.classList.toggle('is-visible', visible);
+    control.style.setProperty('--footer-overlap', footerOverlap + 'px');
+  }
+  if (!visible && !chatLinks.inert) setChat(false);
 }
 function scheduleHeaderUpdate() {
   if (!headerFrame) headerFrame = requestAnimationFrame(updateHeader);
