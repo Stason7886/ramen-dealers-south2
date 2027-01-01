@@ -565,7 +565,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .contact-channels a:is(:hover,:focus-visible){border-color:currentColor;background:#ffffff12}
 @media(pointer:coarse){.contact-channels{gap:12px}.contact-channels a{position:relative}.contact-channels a::after{content:"";position:absolute;inset:-6px}}
 
-.floating-chat{right:auto;left:max(20px,env(safe-area-inset-left,0px));background:var(--red)}
+.floating-chat{right:auto;left:max(20px,env(safe-area-inset-left,0px));background:rgba(17,17,17,.78)}
 .chat-toggle,.floating-chat a{display:grid;place-items:center;border-radius:50%;width:100%;height:100%;color:white}
 .chat-toggle svg{width:56%;height:auto}
 #chat-links{position:absolute;bottom:calc(100% + 11px);left:-1px;width:calc(100% + 2px);display:flex;flex-direction:column;gap:9px;visibility:hidden;pointer-events:none;transition:visibility 0s .27s}
@@ -576,7 +576,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .chat-toggle[aria-expanded=true]+#chat-links a:first-child{transition-delay:.09s}
 .chat-toggle[aria-expanded=true]+#chat-links a:nth-child(2){transition-delay:.045s}
 #chat-links a:is(:hover,:focus-visible){border-color:var(--red)}
-.chat-toggle:hover{background:#c70812}
+@media(hover:hover) and (pointer:fine){.chat-toggle:hover{background:var(--red)}}
 @media(max-width:699px){.floating-chat{left:max(14px,env(safe-area-inset-left,0px))}}
 @media(prefers-reduced-motion:no-preference){
 .floating-chat.is-visible .chat-toggle[aria-expanded=false]{animation:chat-halo 3.6s ease-out infinite}
