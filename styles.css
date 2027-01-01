@@ -74,7 +74,7 @@ h2{text-transform:uppercase;font-size:clamp(28px,4.2vw,59px);line-height:1.05;le
 .footer{display:flex;align-items:center;justify-content:space-between;gap:22px;border-top:1px solid #333;padding:22px var(--pad);background:#080808}
 .footer__brand img{width:32px;height:48px;object-fit:contain}.footer__brand span{font-size:14px;text-transform:uppercase}
 .nav--bottom{flex-wrap:wrap;gap:12px;font-size:11px}
-.socials{display:flex;gap:8px;flex:none}.socials>span{display:grid;place-items:center;width:34px;height:34px;border:1px solid #484848;border-radius:50%}.socials svg{width:17px;height:17px;fill:currentColor}
+.socials{display:flex;gap:8px;flex:none}.socials>a{display:grid;place-items:center;width:34px;height:34px;border:1px solid #484848;border-radius:50%}.socials svg{width:17px;height:17px;fill:currentColor}
 .footer__legal{font-size:11px;line-height:1.4;display:grid;gap:6px}.footer small{font-size:10px;color:#999}
 @media(max-width:1150px){.header-caption{display:none}.nav--top{font-size:11px;gap:14px}.wrap{--pad:clamp(20px,4.6vw,60px)}}
 @media(max-width:900px){.nav--top{display:none}.header-cta{margin-left:auto}.benefits li{padding-inline:10px;gap:9px}.benefits svg{width:29px;height:29px}.footer{flex-wrap:wrap}.footer__legal{flex-basis:100%;text-align:center}}
@@ -547,11 +547,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #copy-phone{display:grid;place-items:center;width:44px;height:44px;font-size:17px;position:relative}
 #copy-phone:hover,.contact-phone a:hover{color:#ff4048}
 #copy-phone span:not(:empty){position:absolute;bottom:100%;right:0;background:#242424;border-radius:8px;font:500 13px var(--sans);padding:8px 12px;white-space:nowrap;color:white}
-.contact-channels{display:flex;gap:10px;margin:28px 0;width:min(45vw,570px)}
-.contact-channels > :is(a,span){display:flex;gap:8px;align-items:center;justify-content:center;padding:13px 0;flex:auto;border:1px solid #515151;border-radius:9px;font-size:clamp(12px,1.05vw,17px);font-weight:600}
-.contact-channels svg{fill:currentColor;stroke:none;color:#27aff1}
-.contact-channels > :is(a,span):nth-child(2) svg{color:#25d366}
-.contact-channels > :is(a,span):last-child svg{color:#8071ff}
 .contact-panel .btn{padding-inline:38px;font-size:16px}
 @media(max-width:760px){
 .contact-panel{padding:0 0 64px}
@@ -561,10 +556,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .contact-panel .section-brush{width:54%;margin:10px 0 16px}
 .contact-row{gap:9px;font-size:clamp(12px,3.5vw,17px)}
 .contact-phone{font-size:clamp(20px,6vw,32px);margin-bottom:4px}
-.contact-channels{width:100%;gap:6px;margin:22px 0 16px}
-.contact-channels > :is(a,span){font-size:clamp(10px,2.9vw,14px);gap:5px}
 .contact-panel .btn{width:100%;min-height:50px}
 .footer .footer__brand{grid-column:1/-1;justify-self:center}
 }
 
+.contact-channels{margin:24px 0}
+.contact-channels svg{stroke:none}
 .contact-channels a:is(:hover,:focus-visible){border-color:currentColor;background:#ffffff12}
+@media(pointer:coarse){.contact-channels{gap:12px}.contact-channels a{position:relative}.contact-channels a::after{content:"";position:absolute;inset:-6px}}
