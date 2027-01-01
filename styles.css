@@ -534,3 +534,35 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   }
   .noodle[data-product="ramen"]:hover .product-photo img{transform:scale(1.045)}
 }
+
+.contact-panel{position:relative;isolation:isolate;background:#050505;border-top:1px solid #292929;padding:clamp(44px,5vw,88px) var(--pad);scroll-margin-top:var(--header)}
+.contact-panel>img{position:absolute;inset:0 0 0 auto;width:56%;height:100%;object-fit:cover;object-position:50% 44%;mask-image:linear-gradient(90deg,transparent,#000 39%);z-index:-1}
+.contact-panel h2{font-size:clamp(26px,4vw,68px);font-weight:800;text-shadow:0 2px 14px #0008}
+.contact-panel .eyebrow{margin-bottom:16px}
+.contact-panel .section-brush{width:30%;margin:14px 0 26px}
+.contact-row{display:flex;align-items:center;gap:14px;margin:13px 0;font-size:clamp(14px,1.45vw,23px);font-weight:500}
+.contact-panel svg{width:1.35em;height:1.35em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.contact-row>svg{color:var(--red);width:clamp(21px,2vw,32px)}
+.contact-phone{font-size:clamp(23px,2.8vw,46px);font-weight:750;letter-spacing:-.03em}
+#copy-phone{display:grid;place-items:center;width:44px;height:44px;font-size:17px;position:relative}
+#copy-phone:hover,.contact-phone a:hover{color:#ff4048}
+#copy-phone span:not(:empty){position:absolute;bottom:100%;right:0;background:#242424;border-radius:8px;font:500 13px var(--sans);padding:8px 12px;white-space:nowrap;color:white}
+.contact-channels{display:flex;gap:10px;margin:28px 0;width:min(45vw,570px)}
+.contact-channels span{display:flex;gap:8px;align-items:center;justify-content:center;padding:13px 0;flex:auto;border:1px solid #515151;border-radius:9px;font-size:clamp(12px,1.05vw,17px);font-weight:600}
+.contact-channels svg{fill:currentColor;stroke:none;color:#27aff1}
+.contact-channels span:nth-child(2) svg{color:#25d366}
+.contact-channels span:last-child svg{color:#8071ff}
+.contact-panel .btn{padding-inline:38px;font-size:16px}
+@media(max-width:760px){
+.contact-panel{padding:0 0 64px}
+.contact-panel>img{position:relative;width:100%;height:clamp(215px,62vw,355px);display:block;object-position:50% 42%;mask-image:linear-gradient(black 60%,transparent)}
+.contact-info{margin:-32px var(--pad) 0}
+.contact-panel h2{font-size:min(7.1vw,43px)}
+.contact-panel .section-brush{width:54%;margin:10px 0 16px}
+.contact-row{gap:9px;font-size:clamp(12px,3.5vw,17px)}
+.contact-phone{font-size:clamp(20px,6vw,32px);margin-bottom:4px}
+.contact-channels{width:100%;gap:6px;margin:22px 0 16px}
+.contact-channels span{font-size:clamp(10px,2.9vw,14px);gap:5px}
+.contact-panel .btn{width:100%;min-height:50px}
+.footer .footer__brand{grid-column:1/-1;justify-self:center}
+}

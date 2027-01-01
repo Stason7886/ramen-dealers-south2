@@ -243,3 +243,22 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
     brushObserver.observe(line);
   });
 }
+
+const phoneCopy = document.querySelector('#copy-phone');
+let copyTimer;
+phoneCopy.addEventListener('click', async () => {
+  const message = phoneCopy.querySelector('span');
+  try {
+    await navigator.clipboard.writeText('+79661114444');
+    message.textContent = 'Номер скопирован';
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents(document.querySelector('.contact-phone a'));
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    message.textContent = 'Скопируйте выделенный номер';
+  }
+  clearTimeout(copyTimer);
+  copyTimer = setTimeout(() => message.textContent = '', 2400);
+});
