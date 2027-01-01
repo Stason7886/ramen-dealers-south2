@@ -541,7 +541,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .contact-panel .eyebrow{margin-bottom:16px}
 .contact-panel .section-brush{width:30%;margin:14px 0 26px}
 .contact-row{display:flex;align-items:center;gap:14px;margin:13px 0;font-size:clamp(14px,1.45vw,23px);font-weight:500}
-.contact-panel svg{width:1.35em;height:1.35em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.contact-row svg,.contact-panel .btn svg{width:1.35em;height:1.35em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .contact-row>svg{color:var(--red);width:clamp(21px,2vw,32px)}
 .contact-phone{font-size:clamp(23px,2.8vw,46px);font-weight:750;letter-spacing:-.03em}
 #copy-phone{display:grid;place-items:center;width:44px;height:44px;font-size:17px;position:relative}
