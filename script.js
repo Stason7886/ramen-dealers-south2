@@ -72,13 +72,6 @@ const menu = byId('menu');
 const menuToggle = document.querySelector('.menu-toggle');
 const details = byId('details');
 const detail = byId('detail');
-const inquiry = byId('inquiry');
-const form = byId('request-form');
-const draft = byId('draft');
-const letter = byId('draft-text');
-const statusLine = byId('copy-status');
-const titles = { request: 'Оставить заявку', contact: 'Связаться с нами', partner: 'Стать партнёром' };
-let inquiryType = 'request';
 
 function openDialog(dialog) {
   const current = document.querySelector('dialog[open]');
@@ -90,7 +83,7 @@ function openDialog(dialog) {
 }
 
 function showDetails(title, tag, body) {
-  // All templates are internal. Personal contact information is only assigned to form values.
+  // All templates are internal.
   detail.innerHTML = '<p class="tag">' + tag + '</p><h2 id="detail-title">' + title + '</h2>' + body;
   openDialog(details);
 }
@@ -102,7 +95,7 @@ function showCatalog() {
     '<span><b>' + item.name + '</b><span class="catalog-price">' + priceHTML(item) + '</span>' + item.serve + '</span></button>'
   ).join('');
   showDetails('Японская лапша', 'Каталог продукции',
-    '<div class="catalog-list">' + rows + '</div><button class="action" data-action="request">Уточнить условия поставки</button>');
+    '<div class="catalog-list">' + rows + '</div><a class="action" href="#terms">Условия поставки</a>');
 }
 
 function showProduct(id) {
@@ -112,7 +105,7 @@ function showProduct(id) {
     '<div class="detail-price">' + priceHTML(item) + '</div>' +
     '<img class="bowl" src="assets/art/' + (item.image || id) + '.webp" alt="' + item.name + '">' +
     '<p>' + item.text + '</p><p>' + (item.preparation || item.serve) + '</p>' +
-    '<button type="button" class="action" data-action="request" data-selection="' + id + '">Запросить условия поставки</button>' +
+    '<a class="action" href="#terms">Условия поставки</a>' +
     '<button type="button" class="back" data-action="catalog">Весь каталог</button>');
 }
 
@@ -129,17 +122,7 @@ function showCompany() {
   showDetails('Ramen Dealers <span class="south-word">south</span>', 'О компании',
     '<img class="panorama" src="assets/art/pro-factory-real.webp" alt="Лапша на производственном оборудовании">' +
     '<p>Мы производим японскую лапшу для ресторанов, кафе, магазинов и домашней кухни. Специализируемся на двух видах пшеничной лапши — рамене и удоне.</p>' +
-    '<p>Для сотрудничества укажите в заявке ваш город, нужный вид лапши и объём поставки.</p>' +
-    '<button type="button" class="action" data-action="partner">Стать партнёром</button>');
-}
-
-function showRequest(kind, selection) {
-  inquiryType = kind;
-  byId('inquiry-title').textContent = titles[kind];
-  form.elements.product.value = Object.hasOwn(products, selection) ? selection : 'all';
-  form.hidden = false;
-  draft.hidden = true;
-  openDialog(inquiry);
+    '<a class="action" href="#partners">Стать партнёром</a>');
 }
 
 document.addEventListener('click', event => {
@@ -154,8 +137,8 @@ document.addEventListener('click', event => {
     return;
   }
   if (trigger.hasAttribute('data-dismiss')) return trigger.closest('dialog').close();
-  if (trigger.matches('a[href^="#"]') && menu.open) menu.close();
-  const { action, product, selection } = trigger.dataset;
+  if (trigger.matches('a[href^="#"]')) document.querySelector('dialog[open]')?.close();
+  const { action, product } = trigger.dataset;
   if (product) {
     if (trigger.matches('.noodle') && (event.pointerType === 'touch' || (touchInput.matches && event.detail > 0)) && priceCard !== trigger) {
       revealPrice(trigger);
@@ -168,73 +151,10 @@ document.addEventListener('click', event => {
   if (action === 'catalog') showCatalog();
   if (action === 'production') showProduction();
   if (action === 'company') showCompany();
-  if (Object.hasOwn(titles, action)) showRequest(action, selection);
 });
 
 menu.addEventListener('close', () => menuToggle.setAttribute('aria-expanded', 'false'));
 
-
-// Prepare a mailto draft locally; the visitor explicitly sends the message in their mail app.
-form.elements.contact.addEventListener('input', event => event.target.setCustomValidity(''));
-form.addEventListener('submit', event => {
-  event.preventDefault();
-  const contact = form.elements.contact.value.trim();
-  const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/u;
-  const phone = /^\+?[\d\s().-]+$/;
-  const digits = contact.replace(/\D/g, '').length;
-  if (!email.test(contact) && !(phone.test(contact) && digits >= 7 && digits <= 15)) {
-    form.elements.contact.setCustomValidity('Укажите номер телефона или электронную почту.');
-    form.elements.contact.reportValidity();
-    return;
-  }
-  const product = form.elements.product.selectedOptions[0].textContent;
-  const subject = inquiryType === 'partner' ? 'Предложение о сотрудничестве' : 'Запрос условий поставки';
-  letter.value = [
-    subject + ' — Ramen Dealers south', '',
-    'Имя: ' + form.elements.person.value.trim(),
-    'Контакт: ' + contact,
-    'Продукция: ' + product, '',
-    form.elements.message.value.trim()
-  ].join('\n').trim();
-  form.hidden = true;
-  draft.hidden = false;
-  byId('inquiry-title').textContent = 'Заявка готова';
-  const mailLink = byId('mail-link');
-  const address = 'Stasond86@mail.ru';
-  const mailSubject = subject + ' — Ramen Dealers south';
-  const mailUrl = 'mailto:' + address + '?subject=' + encodeURIComponent(mailSubject)
-    + '&body=' + encodeURIComponent(letter.value.replace(/\r?\n/g, '\r\n'));
-  mailLink.href = mailUrl;
-  statusLine.textContent = 'Подтвердите отправку письма в почтовом приложении. Если оно не открылось, воспользуйтесь кнопкой ниже или скопируйте текст. Заявка ещё не отправлена.';
-  inquiry.scrollTop = 0;
-  mailLink.focus({preventScroll:true});
-  mailLink.click();
-});
-
-byId('edit').addEventListener('click', () => {
-  showRequest(inquiryType, form.elements.product.value);
-  form.elements.person.focus();
-});
-byId('copy').addEventListener('click', async () => {
-  try {
-    await navigator.clipboard.writeText(letter.value);
-    statusLine.textContent = 'Текст скопирован.';
-  } catch {
-    letter.focus();
-    letter.select();
-    statusLine.textContent = 'Текст выделен. Скопируйте его через меню устройства.';
-  }
-});
-byId('save').addEventListener('click', () => {
-  const file = new Blob(['\uFEFF', letter.value], {type:'text/plain;charset=UTF-8'});
-  const link = document.createElement('a');
-  link.href = URL.createObjectURL(file);
-  link.download = 'Ramen-Dealers-request.txt';
-  document.body.append(link);
-  link.click();
-  link.remove();
-  setTimeout(() => URL.revokeObjectURL(link.href), 10000);
-});
 
 // Escape dismisses the mobile price preview without opening another panel.
 document.addEventListener('keydown', event => {
